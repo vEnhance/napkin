@@ -44,7 +44,7 @@ hooks = [{ id = "check-useless-excludes" }]
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.4"
+rev = "v0.17.6"
 hooks = [{ id = "ruff-check" }, { id = "ruff-format" }]
 
 [[repos]]
@@ -54,12 +54,12 @@ hooks = [{ id = "codespell" }]
 
 [[repos]]
 repo = "https://github.com/JoC0de/pre-commit-prettier"
-rev = "v3.10.0"
+rev = "v3.10.1"
 hooks = [{ id = "prettier", types_or = ["css", "javascript", "json", "scss", "ts", "yaml"] }]
 
 [[repos]]
 repo = "https://github.com/zizmorcore/zizmor-pre-commit"
-rev = "v1.32.0"
+rev = "v1.33.1"
 hooks = [{ id = "zizmor" }]
 
 [[repos]]
@@ -69,5 +69,5 @@ hooks = [{ id = "shellcheck", files = '\.sh$'}]
 
 [[repos]]
 repo = "https://github.com/scop/pre-commit-shfmt"
-rev = "v3.14.1-1"
+rev = "v3.15.0-1"
 hooks = [{ id = "shfmt", args = ["-i", "2", "-ci"], files = '\.sh$' }]
