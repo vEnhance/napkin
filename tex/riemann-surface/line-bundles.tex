@@ -254,7 +254,7 @@ structure:
 		draw((x, -4.2)--(x, 4.2), purple);
 	}
 	for(int i=-7; i<=7; ++i) if(i!=0){
-        var y=abs(i)^0.7*(i<0 ? -1: 1);
+		var y=abs(i)^0.7*(i<0 ? -1: 1);
 		draw((1-0.2, y)--(5.2, y), purple);
 	}
 	opendot((1, 0));
@@ -329,11 +329,11 @@ this induces the same line bundle structure on $U$.
 	for(int i=1; i<=4; ++i){
 		draw((-4.8,  i)--(i==1 ? 4.2: 4.8, i), purple);
 		draw((-4.8, -i)--(4.8, -i), purple);
-    }
+	}
 	for(int i=1; i<=4; ++i){
 		draw((-4.8/i, -4.8)--(4.8/i,  4.8), green);
 		draw((-4.8/i,  4.8)--(4.8/i, -4.8), green);
-    }
+	}
 \end{asy}
 \end{center}
 \begin{ques}

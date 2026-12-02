@@ -485,11 +485,11 @@ pen intfont = fontsize(9pt);
 
 picture vector_field;
 for (int i=0; i<5; ++i) {
-  for (int j=0; j<4; ++j) {
-    draw(vector_field,
-    shift(-0.9*w,-0.6*w)*((0.4*i*w,0.45*j*w)--(0.4*i*w+0.2,0.45*j*w-0.15)),
-    rgb(0.6,0.6,0.9), EndArrow(TeXHead));
-  }
+	for (int j=0; j<4; ++j) {
+		draw(vector_field,
+		shift(-0.9*w,-0.6*w)*((0.4*i*w,0.45*j*w)--(0.4*i*w+0.2,0.45*j*w-0.15)),
+		rgb(0.6,0.6,0.9), EndArrow(TeXHead));
+	}
 }
 
 picture axis1;
@@ -630,7 +630,7 @@ draw((9,-3)--(12.5,-3)--(12.5,-1.5), red, EndArrow);
 label("$\nabla \cdot \mathbf{F}$ (div)", (12.5,-2.25), dir(0), red);
 \end{asy}
 \caption{Throwback to first year of college?
-  High-resolution version at \url{https://web.evanchen.cc/textbooks/poster-stokes.pdf}.}
+	High-resolution version at \url{https://web.evanchen.cc/textbooks/poster-stokes.pdf}.}
 \label{fig:1802gradcurldiv}
 \end{figure}
 

@@ -35,6 +35,7 @@ hooks = [
   { id = "fix-byte-order-marker" },
   { id = "mixed-line-ending" },
   { id = "trailing-whitespace" },
+  { id = "normalize-indentation", args = ["--indent=tabs", "--tab-size=2"], files = '\.tex$' },
 ]
 
 [[repos]]

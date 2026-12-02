@@ -326,7 +326,7 @@ But in this case we are interested in the actual elements, not just the isomorph
 
 			real k = 25;
 			real f(real x) {
-			    return h * sin(k * log(w/x));
+				return h * sin(k * log(w/x));
 			}
 
 			draw((0, -h) -- (0, h), linewidth(1.8) + squarecap);
@@ -335,9 +335,9 @@ But in this case we are interested in the actual elements, not just the isomorph
 			int n = 4000;
 			real max_depth = 8.0;
 			for(int i = n; i >= 0; --i) {
-			    real t = i / (real)n;
-			    real x = w * exp(-t * max_depth);
-			    sine_curve = sine_curve -- (x, f(x));
+				real t = i / (real)n;
+				real x = w * exp(-t * max_depth);
+				sine_curve = sine_curve -- (x, f(x));
 			}
 
 			real cx = w / 2;
@@ -348,16 +348,16 @@ But in this case we are interested in the actual elements, not just the isomorph
 			int steps = 500;
 			real sweep_angle = pi + 2 * theta0;
 			for(int i = 0; i <= steps; ++i) {
-    			real theta = theta0 - sweep_angle * (i / (real)steps);
-    			real px = cx + a * cos(theta);
-    			real py = cy + b * sin(theta);
-    			loop = loop -- (px, py);
+				real theta = theta0 - sweep_angle * (i / (real)steps);
+				real px = cx + a * cos(theta);
+				real py = cy + b * sin(theta);
+				loop = loop -- (px, py);
 			}
 
 			draw(sine_curve -- loop, linewidth(1.8) + roundjoin);
 		\end{asy}
-    \end{center}
-    The space $Y$ is simply connected, thus the lifting criterion
+	\end{center}
+	The space $Y$ is simply connected, thus the lifting criterion
 	is trivially satisfied, but the function $f:Y\to S^1$ which
 	collapses the sine curve vertically does not lift to a function
 	$\tilde f:Y\to\RR$. The lifting theorem does not apply here,

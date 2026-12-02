@@ -295,7 +295,7 @@ Bear with me for a moment.  First, define:
 What's an example of a nilpotent map?
 \begin{example}
 	[The ``descending staircase'']
-        Let $V = k^{\oplus 3}$ have basis $e_1$, $e_2$, $e_3$.
+	Let $V = k^{\oplus 3}$ have basis $e_1$, $e_2$, $e_3$.
 	Then the map $T$ which sends
 	\[ e_3 \mapsto e_2 \mapsto e_1 \mapsto 0 \]
 	is nilpotent, since $T(e_1) = T^2(e_2) = T^3(e_3) = 0$,
@@ -328,8 +328,8 @@ Picture, with some zeros omitted for emphasis:
 		0 & 1 & 0 &   &   \\
 		0 & 0 & 1 &   &   \\
 		0 & 0 & 0 &   &   \\
-		  &   &   & 0 & 1 \\
-		  &   &   & 0 & 0 \\
+		&   &   & 0 & 1 \\
+		&   &   & 0 & 0 \\
 	\end{bmatrix}
 \]
 You can see this isn't really that different
@@ -345,7 +345,7 @@ nilpotent maps have essentially that form.
 	Then we can write $V = \bigoplus_{i=1}^m V_i$
 	where each $V_i$ has a basis of the form
 	$v_i$, $T(v_i)$, \dots, $T^{\dim V_i - 1}(v_i)$
-  for some $v_i \in V_i$, and such that $T^{\dim V_i}(v_i) = 0$.
+	for some $v_i \in V_i$, and such that $T^{\dim V_i}(v_i) = 0$.
 \end{theorem}
 Hence:
 \begin{moral}
@@ -362,8 +362,8 @@ Expressing it as a matrix gives, say
 		0 & 1 & 0 &   &   \\
 		0 & 0 & 1 &   &   \\
 		0 & 0 & 0 &   &   \\
-		  &   &   & 0 & 1 \\
-		  &   &   & 0 & 0
+		&   &   & 0 & 1 \\
+		&   &   & 0 & 0
 	\end{bmatrix}.
 \]
 Then we can compute
@@ -372,8 +372,8 @@ Then we can compute
 		\lambda & 1 & 0 &   &   \\
 		0 & \lambda & 1 &   &   \\
 		0 & 0 & \lambda &   &   \\
-		  &   &   & \lambda & 1 \\
-		  &   &   & 0 & \lambda
+		&   &   & \lambda & 1 \\
+		&   &   & 0 & \lambda
 	\end{bmatrix}.
 \]
 It's a bunch of $\lambda$ Jordan blocks!
@@ -533,7 +533,7 @@ we first state the ``intrinsic'' definition.
 	\end{itemize}
 	(Silly edge case: we allow ``multiplicity zero''
 	if $\lambda$ is not an eigenvalue at all.)
-  \label{def:eigen_multiplicity}
+	\label{def:eigen_multiplicity}
 \end{definition}
 However in practice you should just count the Jordan blocks.
 \begin{example}
@@ -568,8 +568,8 @@ To be completely explicit, here is how you think of these in practice:
 	\end{itemize}
 \end{proposition}
 \begin{proof}
-  \Cref{def:eigen_multiplicity} was essentially chosen
-  to be a basis-free rephrasing of this proposition.
+	\Cref{def:eigen_multiplicity} was essentially chosen
+	to be a basis-free rephrasing of this proposition.
 \end{proof}
 
 \begin{ques}
