@@ -133,7 +133,7 @@ from many directions, and we need all the limits to be equal.
 	\begin{center}
 		\begin{asy}
 			size(7cm);
-			dot("$0$", origin, dir(225));
+			dot("$0$", (0,0), dir(225));
 			void meow(string s, real theta, real eps = 45, pen p) {
 				draw( (dir(theta) * 0.8) -- (dir(theta) * 0.2), p+1);
 				draw( (dir(theta) * 0.8) -- (dir(theta) * 0.2), p, Arrow);
@@ -288,10 +288,15 @@ and consider two paths $\alpha$, $\beta$ with the same start and end points.
 	\begin{asy}
 		unitsize(0.8cm);
 		bigbox("$\Omega$");
-		pair A = Drawing((-3,0));
-		pair B = Drawing((3,0));
-		draw(A..(-2,0.5)..MP("\alpha", (0,2), dir(90))..(1,1.2)..B, red, EndArrow);
-		draw(A----MP("\beta", (A+B)/2, dir(-90))--B, blue, EndArrow);
+		pair A = (-3,0);
+		pair B = (3,0);
+		draw(A..(-2,0.5)..(0,2)..(1,1.2)..B, red, EndArrow);
+		draw(A--B, blue, EndArrow);
+		label("$\alpha$", (0,2), dir(90));
+		label("$\beta$", (A+B)/2, dir(-90));
+
+		dot(A);
+		dot(B);
 	\end{asy}
 \end{center}
 
@@ -305,12 +310,15 @@ Thus $\beta$ is walking along the real axis, and $\alpha$ which follows an upper
 
 \begin{center}
 	\begin{asy}
-		pair A = Drawing("-1", dir(180), dir(-90));
-		pair B = Drawing("1", dir(0), dir(-90));
-		draw(arc(origin, 1, 180, 0), red, EndArrow);
-		MP("\alpha", dir(90), dir(90));
+		pair A = dir(180);
+		pair B = dir(0);
+		draw(arc((0,0), 1, 180, 0), red, EndArrow);
+		label("$\alpha$", dir(90), dir(90));
 		draw(A--B, blue, EndArrow);
-		MP("\beta", 0, dir(-90));
+		label("$\beta$", 0, dir(-90));
+
+		dot("$-1$", A, dir(-90));
+		dot("$1$", B, dir(-90));
 	\end{asy}
 \end{center}
 
@@ -409,7 +417,7 @@ In fact, that's the central result we're going to use to prove the result.
 		\begin{asy}
 			size(3cm);
 			draw(unitcircle, dashed, MidArrow);
-			MP("\gamma", dir(-45), dir(-45));
+			label("$\gamma$", dir(-45), dir(-45));
 			pair a = 0.1 * dir(60);
 			dot("$a$", a, dir(a));
 		\end{asy}
@@ -421,18 +429,18 @@ In fact, that's the central result we're going to use to prove the result.
 	\begin{center}
 		\begin{asy}
 			size(4cm);
-			MP("\gamma", dir(-45), dir(-45));
+			label("$\gamma$", dir(-45), dir(-45));
 			pair a = 0.1 * dir(60);
 			dot("$a$", a, dir(a));
 			real delta_outer = 6;
 			real delta_inner = 20;
 			pair P = dir(60+delta_outer);
 			pair Q = dir(60-delta_outer);
-			draw(arc(origin, 1, 60+delta_outer, 360+60-delta_outer), MidArrow);
+			draw(arc((0,0), 1, 60+delta_outer, 360+60-delta_outer), MidArrow);
 			draw(arc(a, 0.3, 60-delta_inner, -360+60+delta_inner), MidArrow);
 			draw(dir(60-delta_outer)--(a+0.3*dir(60-delta_inner)), MidArrow);
 			draw((a+0.3*dir(60+delta_inner))--dir(60+delta_outer), MidArrow);
-			MP("\overline{\gamma_\varepsilon}", a+0.3*dir(225), dir(225));
+			label("$\overline{\gamma_\varepsilon}$", a+0.3*dir(225), dir(225));
 		\end{asy}
 	\end{center}
 	Hence $\Gamma_{\delta,\eps}$ consists of four smooth curves.

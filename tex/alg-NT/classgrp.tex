@@ -1093,7 +1093,7 @@ to $0$? Almost, but not quite:
 			a+=3*b;
 			b+=2*a;
 			//write(a, b, a+b);
-			filldraw(origin--a--a+b--b--cycle, orange, orange*0.2);
+			filldraw((0,0)--a--a+b--b--cycle, orange, orange*0.2);
 			dot("$\alpha_1$", a, blue);
 			dot("$\alpha_2$", b, blue, align=dir(135));
 			graph.xaxis(xmin=-11, xmax=11);

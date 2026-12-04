@@ -291,9 +291,9 @@ At long last, we can compute the homology groups of the spheres.
 			draw(unitcircle);
 			label("$S^1$", dir(45), dir(45));
 			real R = 0.1;
-			draw(arc(origin,1-R,-100,100), red+1);
+			draw(arc((0,0),1-R,-100,100), red+1);
 			label("$V$", (1-R)*dir(0), dir(180), red);
-			draw(arc(origin,1+R,80,280), blue+1);
+			draw(arc((0,0),1+R,80,280), blue+1);
 			label("$U$", (1+R)*dir(180), dir(180), blue);
 		\end{asy}
 	\end{center}
@@ -332,15 +332,15 @@ At long last, we can compute the homology groups of the spheres.
 			label("$S^1$", dir(45), dir(45));
 			real R = 0.1;
 			/*
-			draw(arc(origin,1-R,-100,100), red+1);
+			draw(arc((0,0),1-R,-100,100), red+1);
 			label("$V$", (1-R)*dir(0), dir(180), red);
-			draw(arc(origin,1+R,80,280), blue+1);
+			draw(arc((0,0),1+R,80,280), blue+1);
 			label("$U$", (1+R)*dir(180), dir(180), blue);
 			*/
 			dot("$a$", dir(90), dir(90));
 			dot("$b$", dir(-90), dir(-90));
-			draw(arc(origin,1,90,270), EndArrow, Margins);
-			draw(arc(origin,1,90,-90), EndArrow, Margins);
+			draw(arc((0,0),1,90,270), EndArrow, Margins);
+			draw(arc((0,0),1,90,-90), EndArrow, Margins);
 			label("$c$", dir(180), dir(180));
 			label("$d$", dir(0), dir(0));
 		\end{asy}
@@ -389,8 +389,8 @@ Here are some more examples.
 		\begin{asy}
 			size(4cm);
 			draw(unitcircle);
-			draw(CR(2*dir(180),1), blue+2);
-			draw(arc(origin,1,135,225), blue+2);
+			draw(circle(2*dir(180),1), blue+2);
+			draw(arc((0,0),1,135,225), blue+2);
 			label("$U$", 2*dir(180)+dir(135), dir(135), blue);
 			label("$S^1 \vee S^1$", dir(15), dir(15));
 		\end{asy}

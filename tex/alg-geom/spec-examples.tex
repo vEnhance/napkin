@@ -406,7 +406,7 @@ Here is an illustration of all three types of points.
 	dot("$(x-1,y+2)$", (1,-2), dir(-45), blue);
 	pair O = (-3,3);
 	dot("$(0)$", O, dir(225), red);
-	filldraw(CR(O, 0.8), opacity(0.2)+lightred, dotted+red);
+	filldraw(circle(O, 0.8), opacity(0.2)+lightred, dotted+red);
 \end{asy}
 \end{center}
 
@@ -730,7 +730,7 @@ First, here's the 1D illustration.
 		dot("$(x-3)$", (3,0), dir(-90), blue);
 		dot("$(x+2)$", (-2,0), dir(-90), blue);
 		dot("$(0)$", (0,1), dir(90), red);
-		opendot(origin, blue+1.5);
+		opendot((0,0), blue+1.5);
 		draw( (-6,0)..(-3,0.5)..(-1,1)--(1,1)--(3,0.5)--(6,0), dotted+red );
 		label("$\operatorname{Spec} k[x,x^{-1}]$", A, dir(-90), blue);
 	\end{asy}
@@ -765,7 +765,7 @@ as well as points like $(x+2, y+1/2) = (x+2) = (y+1/2)$.
 		label("$\operatorname{Spec} k[x,y] / (xy-1)$", (1,1), dir(45), blue);
 
 		dot("$(0)$", (0.4,2), dir(225), red);
-		filldraw(CR( (0.4,2), 0.3 ), opacity(0.1)+lightred, red+dotted);
+		filldraw(circle( (0.4,2), 0.3 ), opacity(0.1)+lightred, red+dotted);
 		dot("$(x+2)$", (-2, f(-2)), dir(10), blue);
 	\end{asy}
 \end{center}
@@ -795,7 +795,9 @@ if you pluck out that stalk from the affine line.
 		label("$\mathcal O_{\operatorname{Spec} k[x], (x)}$", (0,3), dir(90), heavygreen);
 		dot("$(x)$", (0,0), dir(-90), blue);
 		dot("$(0)$", (0.2,1), dir(45), red);
-		add(shift(-9,0)*CC());
+		picture prev = currentpicture.copy();
+		erase();
+		add(shift(-9,0)*prev);
 		draw("pluck", (-4.5, 1.5)--(-1.5,1.5), dir(90), black, EndArrow(TeXHead));
 		// now the stalk
 		draw( (0,0)--(0,3), heavygreen);
@@ -872,7 +874,7 @@ whose closure equals the entire space.
 		dot("$(2y-x^3)$", relpoint(p2,0.7), dir(-45), red);
 		dot("$(x,y)$", (0,0), dir(-90), blue);
 		dot("$(0)$", (1.5,2.5), dir(225), red);
-		filldraw(CR( (1.5,2.5), 0.5 ), opacity(0.1)+lightred, red+dotted);
+		filldraw(circle( (1.5,2.5), 0.5 ), opacity(0.1)+lightred, red+dotted);
 	\end{asy}
 \end{center}
 
