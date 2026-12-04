@@ -483,30 +483,36 @@ This leads us to a picture of the universe $V$:
 		pair A = (12,30);
 		pair B = -conj(A);
 		pair M = midpoint(A--B);
-		pair O = origin;
-		MP("V", A, dir(10));
+		pair O = (0,0);
+		label("$V$", A, dir(10));
 		draw(A--O--B);
 
 		fill(A--O--B--cycle, opacity(0.3)+palecyan);
 
-		MP("V_0 = \varnothing", origin, dir(-20));
-		MP("V_1 = \{\varnothing\}", 0.05*A, dir(0));
-		MP("V_2 = \{\varnothing, \{\varnothing\} \}", 0.10*A, dir(0));
+		label("$V_0 = \varnothing$", (0,0), dir(-20));
+		label("$V_1 = \{\varnothing\}$", 0.05*A, dir(0));
+		label("$V_2 = \{\varnothing, \{\varnothing\} \}$", 0.10*A, dir(0));
 
-		draw(MP("V_n", 0.3*A, dir(0))--0.3*B);
-		draw(MP("V_{n+1} = \mathcal P(V_n)", 0.35*A, dir(0))--0.35*B);
-		Drawing("n", 0.35*M, dir(45));
+		draw(0.3*A--0.3*B);
+		label("$V_n$", 0.3*A, dir(0));
+		draw(0.35*A--0.35*B);
+		label("$V_{n+1} = \mathcal P(V_n)$", 0.35*A, dir(0));
+		dot("$n$", 0.35*M, dir(45));
 
-		draw(MP("V_\omega = \bigcup V_n", 0.5*A, dir(0))--0.5*B);
-		draw(MP("V_{\omega+1} = \mathcal P(V_{\omega})", 0.55*A, dir(0))--0.55*B);
-		Drawing("\omega", 0.55*M, dir(45));
-		draw(MP("V_{\omega+2} = \mathcal P(V_{\omega+1})", 0.6*A, dir(0))--0.6*B);
-		Drawing("\omega+1", 0.6*M, dir(45));
+		draw(0.5*A--0.5*B);
+		label("$V_\omega = \bigcup V_n$", 0.5*A, dir(0));
+		draw(0.55*A--0.55*B);
+		label("$V_{\omega+1} = \mathcal P(V_{\omega})$", 0.55*A, dir(0));
+		dot("$\omega$", 0.55*M, dir(45));
+		draw(0.6*A--0.6*B);
+		label("$V_{\omega+2} = \mathcal P(V_{\omega+1})$", 0.6*A, dir(0));
+		dot("$\omega+1$", 0.6*M, dir(45));
 
-		draw(MP("V_{\omega+\omega}", 0.8*A, dir(0))--0.8*B);
+		draw(0.8*A--0.8*B);
+		label("$V_{\omega+\omega}$", 0.8*A, dir(0));
 
-		draw(origin--M);
-		MP("\mathrm{On}", M, dir(90));
+		draw((0,0)--M);
+		label("$\mathrm{On}$", M, dir(90));
 
 	\end{asy}
 \end{center}

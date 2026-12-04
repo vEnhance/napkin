@@ -116,20 +116,22 @@ whose pre-image is a bunch of copies in $\RR$.
 			A = (x-0.2, 0); B = (x+0.2, 0);
 			draw(A--B, bloo); opendot(A, blue); opendot(B, blue);
 		}
-		MP("\mathbb R", (3,0), dir(90));
+		label("$\mathbb R$", (3,0), dir(90));
 
-		add(shift( (0,3) ) * CC());
+		picture prev = currentpicture.copy();
+		erase();
+		add(shift( (0,3) )*prev);
 
 		path darrow = (0,2.5)--(0,1.5);
-		MP("p", midpoint(darrow), dir(0));
+		label("$p$", midpoint(darrow), dir(0));
 		draw(darrow, EndArrow);
 
 		real r = 1.4;
 		draw(scale(r)*unitcircle);
-		MP("S^1", r*dir(45), dir(45));
+		label("$S^1$", r*dir(45), dir(45));
 		A = r*dir(-20);
 		B = r*dir(20);
-		draw(arc(origin, A, B), bloo);
+		draw(arc((0,0), A, B), bloo);
 		opendot(A, blue); opendot(B, blue);
 		dot("$1$", r*dir(0), dir(0));
 	\end{asy}
@@ -198,26 +200,28 @@ Picture:
 
 			real[] t = {-1,0,1,2};
 			xaxis(-2,3, graph.LeftTicks(Ticks=t), Arrows);
-			MP("\mathbb R", (2.5,0), dir(90));
+			label("$\mathbb R$", (2.5,0), dir(90));
 			path gt = (0,0.3)--(1,0.3);
 			draw(gt, blue, EndArrow);
 			label("$\tilde\gamma$", midpoint(gt), dir(90), blue);
-			add(shift( (0,3) ) * CC());
+			picture prev = currentpicture.copy();
+			erase();
+			add(shift( (0,3) )*prev);
 
 			path darrow = (0,2.5)--(0,1.5);
-			MP("p", midpoint(darrow), dir(0));
+			label("$p$", midpoint(darrow), dir(0));
 			draw(darrow, EndArrow);
 
 			real r = 1.2;
 			draw(scale(r)*unitcircle);
-			MP("S^1", r*dir(45), dir(45));
+			label("$S^1$", r*dir(45), dir(45));
 			dot("$1$", r*dir(0), dir(0));
 			path g = dir(20)..dir(100)..dir(180)..dir(260)..dir(340);
 			draw(g, red, EndArrow);
 			label("$\gamma$", midpoint(g), -dir(midpoint(g)), red);
 
-			MP("p(0) = 1", (2.5,0.5));
-			MP("p(1) = 1", (2.5,0));
+			label("$p(0) = 1$", (2.5,0.5), S);
+			label("$p(1) = 1$", (2.5,0), S);
 		\end{asy}
 	\end{center}
 
@@ -477,19 +481,22 @@ by simply sending every point to the orbit it lives in.
 		\begin{asy}
 			size(9cm);
 			dotfactor *= 2;
-			pair A = MP("0", (-5.1,0), 1.4*dir(90));
-			pair B = MP("1", (-3,0), 1.4*dir(90));
+			pair A = (-5.1,0);
+			pair B = (-3,0);
 			draw(A--B);
-			Drawing("\frac13", (-4.4,0), 1.4*dir(90));
-			Drawing("\frac23", (-3.7,0), 1.4*dir(90));
-			MP("\mathbb R / G", (-4,-0.6), dir(-90));
+			dot("$\frac13$", (-4.4,0), 1.4*dir(90));
+			dot("$\frac23$", (-3.7,0), 1.4*dir(90));
+			label("$\mathbb R / G$", (-4,-0.6), dir(-90));
 			dot(A); opendot(B);
 			draw(unitcircle);
 			draw( (-2.4,0)--(-1.6,0), EndArrow);
 			dot("$0=1$", dir(0), dir(0));
 			dot("$\frac13$", dir(120), dir(120));
 			dot("$\frac23$", dir(240), dir(240));
-			label("$S^1$", origin, origin);
+			label("$S^1$", (0,0));
+
+			label("$0$", A, 1.4*dir(90));
+			label("$1$", B, 1.4*dir(90));
 		\end{asy}
 	\end{center}
 	So we can identify $X/G$ with $S^1$
@@ -534,7 +541,7 @@ by simply sending every point to the orbit it lives in.
 			fill(unitcircle, yellow+opacity(0.2));
 			dot(dir(90));
 			opendot(dir(-90));
-			label("$\mathbb{RP}^2$", origin, origin);
+			label("$\mathbb{RP}^2$", (0,0));
 		\end{asy}
 	\end{center}
 

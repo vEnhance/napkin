@@ -65,7 +65,7 @@ As usual, orbits carve out $X$ into equivalence classes.
 \begin{center}
 	\begin{asy}
 		bigbox("$X$");
-		draw(ellipse(origin,0.8,2.5));
+		draw(ellipse((0,0),0.8,2.5));
 		draw(ellipse((-2,0),0.8,1.5));
 		draw(ellipse(( 2,0),0.8,2.25));
 		for (int i=-3; i<=3; ++i) {
@@ -80,9 +80,9 @@ As usual, orbits carve out $X$ into equivalence classes.
 		dot( ( 2,-2) );
 		dot( ( 2,2) );
 
-		MP("\mathcal O_1", (-2,-1.5), dir(225));
-		MP("\mathcal O_2", ( 0,-2.5), dir(180));
-		MP("\mathcal O_3", ( 2,-2.25), dir(225));
+		label("$\mathcal O_1$", (-2,-1.5), dir(225));
+		label("$\mathcal O_2$", ( 0,-2.5), dir(180));
+		label("$\mathcal O_3$", ( 2,-2.25), dir(225));
 	\end{asy}
 \end{center}
 
@@ -121,7 +121,7 @@ Once we realize the stabilizer is a group, this leads us to what I privately cal
 	\begin{center}
 		\begin{asy}
 			size(6cm);
-			draw(ellipse(origin, 0.5, 2));
+			draw(ellipse((0,0), 0.5, 2));
 			label("$\mathcal O \subseteq X$", (0,2), dir(90));
 			for (real i=-1.5; i<=1.5; ++i) {
 				dot( (0,i) );
@@ -129,7 +129,7 @@ Once we realize the stabilizer is a group, this leads us to what I privately cal
 			draw( (0.3,1.8)--(0.3,1.2)--(4,1.2)--(4,1.8)--cycle );
 			label("$S \subseteq G$", (4,1.5), dir(0));
 			for (real i=0.7; i < 4; i+=0.7) {
-				label("$\circ$", (i, 1.5), origin);
+				label("$\circ$", (i, 1.5));
 			}
 			draw( (-0.2,1.5)..(-1,0.5)..(-0.2,-0.5), EndArrow);
 			label("$g$", (-1,0.5), dir(180));

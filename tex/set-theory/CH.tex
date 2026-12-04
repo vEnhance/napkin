@@ -38,23 +38,23 @@ and corresponds to a real number.
 \begin{center}
 	\begin{asy}
 		size(8cm);
-		pair P = Drawing("\varnothing", (0,4), dir(90), red);
-		pair P0 = Drawing("0", (-5,2), 1.5*dir(90), red);
-		pair P1 = Drawing("1", (5,2),  1.5*dir(90));
-		pair P00 = Drawing("00", (-7,0), 1.4*dir(120));
-		pair P01 = Drawing("01", (-3,0), 1.4*dir(60), red);
-		pair P10 = Drawing("10", (3,0),  1.4*dir(120));
-		pair P11 = Drawing("11", (7,0),  1.4*dir(60));
+		pair P = (0,4);
+		pair P0 = (-5,2);
+		pair P1 = (5,2);
+		pair P00 = (-7,0);
+		pair P01 = (-3,0);
+		pair P10 = (3,0);
+		pair P11 = (7,0);
 
-		pair P000 = Drawing("000", (-8,-3));
-		pair P001 = Drawing("001", (-6,-3));
-		pair P010 = Drawing("010", (-4,-3), red);
-		pair P011 = Drawing("011", (-2,-3));
+		pair P000 = (-8,-3);
+		pair P001 = (-6,-3);
+		pair P010 = (-4,-3);
+		pair P011 = (-2,-3);
 
-		pair P100 = Drawing("100", (2,-3));
-		pair P101 = Drawing("101", (4,-3));
-		pair P110 = Drawing("110", (6,-3));
-		pair P111 = Drawing("111", (8,-3));
+		pair P100 = (2,-3);
+		pair P101 = (4,-3);
+		pair P110 = (6,-3);
+		pair P111 = (8,-3);
 
 		draw(P01--P0--P00);
 		draw(P11--P1--P10);
@@ -65,7 +65,23 @@ and corresponds to a real number.
 		draw(P110--P11--P111);
 
 		draw(P--P0--P01--P010--(P010+2*dir(-90)), red+1.4);
-		MP("G", P010+2*dir(-90), dir(-90), red);
+		label("$G$", P010+2*dir(-90), dir(-90), red);
+
+		dot("$\varnothing$", P, dir(90), red);
+		dot("$0$", P0, 1.5*dir(90), red);
+		dot("$1$", P1, 1.5*dir(90));
+		dot("$00$", P00, 1.4*dir(120));
+		dot("$01$", P01, 1.4*dir(60), red);
+		dot("$10$", P10, 1.4*dir(120));
+		dot("$11$", P11, 1.4*dir(60));
+		dot("$000$", P000, S);
+		dot("$001$", P001, S);
+		dot("$010$", P010, S, red);
+		dot("$011$", P011, S);
+		dot("$100$", P100, S);
+		dot("$101$", P101, S);
+		dot("$110$", P110, S);
+		dot("$111$", P111, S);
 	\end{asy}
 \end{center}
 

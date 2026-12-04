@@ -97,10 +97,12 @@ Now we can port over our metric definitions.
 	\begin{asy}
 		size(4cm);
 		bigblob("$X$");
-		pair p = Drawing("x", (0.3,0.1), dir(-90));
+		pair p = (0.3,0.1);
 		real r = 1.55;
 		draw(shift(p) * scale(1.6,1.2)*unitcircle, dashed);
 		label("$U$", p+r*dir(45), dir(45));
+
+		dot("$x$", p, dir(-90));
 	\end{asy}
 \end{center}
 
@@ -255,8 +257,8 @@ but not much going on.
 	size(5cm);
 	pair p = (-1.5,0);
 	pair q = ( 1.5,0);
-	filldraw(CR(p,1), opacity(0.1)+lightcyan, blue+dashed);
-	filldraw(CR(q,1), opacity(0.1)+lightred, red+dashed);
+	filldraw(circle(p,1), opacity(0.1)+lightcyan, blue+dashed);
+	filldraw(circle(q,1), opacity(0.1)+lightred, red+dashed);
 	dot("$p$", p, dir(-90), blue);
 	dot("$q$", q, dir(-90), red);
 \end{asy}
@@ -288,12 +290,12 @@ because you can view it as the intersection of an open disk with $S^1$.
 	\begin{asy}
 		size(3cm);
 		draw(unitcircle, black+1);
-		MP("S^1", dir(60), dir(60));
-		MP("\mathbb R^2", dir(-45)*1.2, dir(-45));
+		label("$S^1$", dir(60), dir(60));
+		label("$\mathbb R^2$", dir(-45)*1.2, dir(-45));
 		pair A = dir(-30);
 		pair B = dir(50);
-		draw(CP(dir(10), A), dotted);
-		draw(arc(origin,A,B), blue+2);
+		draw(circle(dir(10), abs(A-dir(10))), dotted);
+		draw(arc((0,0),A,B), blue+2);
 		dotfactor *= 2;
 		opendot(A, blue);
 		opendot(B, blue);
@@ -382,11 +384,14 @@ Here's a picture of a path.
 \begin{center}
 	\begin{asy}
 		bigblob("$X$");
-		pair A = Drawing("\gamma(0)", (-3,-1));
-		pair B = Drawing("\gamma(1)", (2,1), dir(90));
+		pair A = (-3,-1);
+		pair B = (2,1);
 		path p = A..(-2,0)..(0,2)..(1,0)..B;
 		draw(p, EndArrow);
-		MP("\gamma", midpoint(p), dir(90));
+		label("$\gamma$", midpoint(p), dir(90));
+
+		dot("$\gamma(0)$", A, S);
+		dot("$\gamma(1)$", B, dir(90));
 	\end{asy}
 \end{center}
 \begin{ques}
@@ -435,12 +440,15 @@ If I told you ``walk from $p$ to $q$'' you wouldn't have too many questions.
 	\begin{asy}
 		unitsize(0.8cm);
 		bigbox("$\mathbb C$");
-		pair A = Drawing("p", (-3,0), dir(180));
-		pair B = Drawing("q", (3,0), dir(0));
+		pair A = (-3,0);
+		pair B = (3,0);
 		draw(A..(-2,0.5)..(0,2)..(1,1.2)..B, red, EndArrow(TeXHead));
 		draw(A--B, mediumgreen, EndArrow(TeXHead));
 		draw(A--(-1,-1)--(2,-1)--B, blue, EndArrow(TeXHead));
 		// draw(A..(1.5,-2)..(-1.5,-2)..B, orange, EndArrow(TeXHead));
+
+		dot("$p$", A, dir(180));
+		dot("$q$", B, dir(0));
 	\end{asy}
 \end{center}
 
@@ -453,11 +461,14 @@ Then suddenly to get from $p$ to $q$, people might tell you two different things
 	\begin{asy}
 		unitsize(0.8cm);
 		bigbox("$\mathbb C \setminus \{0\}$");
-		pair A = Drawing("p", (-3,0), dir(180));
-		pair B = Drawing("q", (3,0), dir(0));
+		pair A = (-3,0);
+		pair B = (3,0);
 		draw(A..(-2,0.5)..(0,2)..(1,1.2)..B, red, EndArrow(TeXHead));
 		draw(A--(-1,-1)--(2,-1)--B, blue, EndArrow(TeXHead));
 		filldraw(scale(0.5)*unitcircle, grey, black);
+
+		dot("$p$", A, dir(180));
+		dot("$q$", B, dir(0));
 	\end{asy}
 \end{center}
 
@@ -511,14 +522,22 @@ it goes from $0$ to $1$, starting at $\alpha$ and ending at $\beta$.
 	\begin{asy}
 		size(9cm);
 		bigbox("$\mathbb C$");
-		pair A = Drawing("p", (-3,0), dir(180));
-		pair B = Drawing("q", (3,0), dir(0));
-		draw(A..MP("F_{0} = \alpha", (0,2), dir(45))..B, heavygreen);
-		draw(A..MP("F_{0.25}", (0,1), dir(45))..B, mediumgreen);
-		draw(A..MP("F_{0.5}", (0,0), dir(90))..B, palecyan);
-		draw(A..MP("F_{0.75}", (0,-1), dir(-45))..B, mediumcyan);
-		draw(A..MP("F_{1} = \beta", (0,-2), dir(-45))..B, heavycyan);
+		pair A = (-3,0);
+		pair B = (3,0);
+		draw(A..(0,2)..B, heavygreen);
+		label("$F_{0} = \alpha$", (0,2), dir(45));
+		draw(A..(0,1)..B, mediumgreen);
+		label("$F_{0.25}$", (0,1), dir(45));
+		draw(A..(0,0)..B, palecyan);
+		label("$F_{0.5}$", (0,0), dir(90));
+		draw(A..(0,-1)..B, mediumcyan);
+		label("$F_{0.75}$", (0,-1), dir(-45));
+		draw(A..(0,-2)..B, heavycyan);
+		label("$F_{1} = \beta$", (0,-2), dir(-45));
 		// draw(A..(1.5,-2)..(-1.5,-2)..B, orange, EndArrow);
+
+		dot("$p$", A, dir(180));
+		dot("$q$", B, dir(0));
 	\end{asy}
 \end{center}
 

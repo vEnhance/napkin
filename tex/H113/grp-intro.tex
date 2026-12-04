@@ -202,14 +202,15 @@ Here is a picture of some elements of $D_{10}$.
 		size(12cm);
 		picture aoeu(string a, string b, string c, string d, string e,
 					string x) {
-			draw(dir(0)--dir(72)--dir(144)--dir(216)--dir(288)--cycle);
-			MP(a, dir(0), dir(0));
-			MP(b, dir(72), dir(72));
-			MP(c, dir(144), dir(144));
-			MP(d, dir(216), dir(216));
-			MP(e, dir(288), dir(288));
-			MP(x, origin, origin);
-			return CC();
+			picture pic;
+			draw(pic, dir(0)--dir(72)--dir(144)--dir(216)--dir(288)--cycle);
+			label(pic, "$"+a+"$", dir(0), dir(0));
+			label(pic, "$"+b+"$", dir(72), dir(72));
+			label(pic, "$"+c+"$", dir(144), dir(144));
+			label(pic, "$"+d+"$", dir(216), dir(216));
+			label(pic, "$"+e+"$", dir(288), dir(288));
+			label(pic, "$"+x+"$", (0,0));
+			return pic;
 		}
 		picture one = aoeu("1", "2", "3", "4", "5", "1");
 		picture r = aoeu("5", "1", "2", "3", "4", "r");

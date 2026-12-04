@@ -74,8 +74,8 @@ Now for the examples!
 	\centering
 	\begin{asy}
 		size(4cm);
-		for (int n=1; n<=15; ++n) draw(CP(dir(0)/n, origin));
-		fill(CP(dir(0)/15, origin), black);
+		for (int n=1; n<=15; ++n) draw(circle(dir(0)/n, 1/n));
+		fill(circle(dir(0)/15, 1/15), black);
 	\end{asy}
 	\caption{Hawaiian Earring.}
 	\label{fig:hawaiian}
@@ -180,7 +180,7 @@ path blob = (-8,3)..(-10,1)..(-9.4,0)..(-8.2,-3)..(-8,-4)
 	..(4,3.3)..(0,3.1)..(-6,2.9)..cycle;
 void open_ball(pair O, real r, pen p) {
 	dot(O, p);
-	filldraw(CR(O, r), p+opacity(0.1), p+dashed);
+	filldraw(circle(O, r), p+opacity(0.1), p+dashed);
 }
 
 filldraw(blob, cyan+opacity(0.2), blue+0.7);
@@ -234,10 +234,10 @@ What does this mean? Here's an example:
 			draw(shift( (-0.5,-0.5) )*unitsquare, black+1);
 			real d = 0.4;
 			real r = 0.5;
-			draw(CR(dir( 45)*d, r), dotted);
-			draw(CR(dir(135)*d, r), dotted);
-			draw(CR(dir(225)*d, r), dotted);
-			draw(CR(dir(315)*d, r), dotted);
+			draw(circle(dir( 45)*d, r), dotted);
+			draw(circle(dir(135)*d, r), dotted);
+			draw(circle(dir(225)*d, r), dotted);
+			draw(circle(dir(315)*d, r), dotted);
 		\end{asy}
 	\end{center}
 \end{example}

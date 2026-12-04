@@ -83,16 +83,18 @@ and the pullback of $\phi \colon U \to \CC$ (where $U \subseteq Y$).
 		size(13cm);
 		bigblob("$X$");
 		pair p = (0.5,0);
-		filldraw(CR(p, 1), opacity(0.2)+lightgreen, deepgreen+dashed);
+		filldraw(circle(p, 1), opacity(0.2)+lightgreen, deepgreen+dashed);
 		label("$f^{\text{pre}}(U)$", p+dir(135), dir(135), deepgreen);
 
 		transform t = scale(0.8) * shift(14*dir(180));
-		add(t * CC());
+		picture prev = currentpicture.copy();
+		erase();
+		add(t*prev);
 		p = t*p;
 
 		bigblob("$Y$");
 		pair q = (0,0.5);
-		filldraw(CR(q, 1.2), opacity(0.2)+lightred, red+dashed);
+		filldraw(circle(q, 1.2), opacity(0.2)+lightred, red+dashed);
 		label("$U$", q+1.2*dir(45), dir(45), red);
 
 		draw( (-9,0.5)--(-3,0.5), EndArrow);

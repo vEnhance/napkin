@@ -149,17 +149,17 @@ You should check that this definition coincides with your intuitive notion of ``
 \begin{center}
 	\begin{asy}
 		size(9cm);
-		Drawing("x_1", (-9,0.1), dir(90));
-		Drawing("x_2", (-6,0.8), dir(90));
-		Drawing("x_3", (-5,-0.3), dir(90));
-		Drawing("x_4", (-2, 0.8), dir(90));
-		Drawing("x_5", (-1.7, -0.7), dir(-90));
-		Drawing("x_6", (-0.6, -0.3), dir(225));
-		Drawing("x_7", (-0.4, 0.3), dir(90));
-		Drawing("x_8", (-0.25, -0.24), dir(-90));
-		Drawing("x_9", (-0.12, 0.1), dir(45));
+		dot("$x_1$", (-9,0.1), dir(90));
+		dot("$x_2$", (-6,0.8), dir(90));
+		dot("$x_3$", (-5,-0.3), dir(90));
+		dot("$x_4$", (-2, 0.8), dir(90));
+		dot("$x_5$", (-1.7, -0.7), dir(-90));
+		dot("$x_6$", (-0.6, -0.3), dir(225));
+		dot("$x_7$", (-0.4, 0.3), dir(90));
+		dot("$x_8$", (-0.25, -0.24), dir(-90));
+		dot("$x_9$", (-0.12, 0.1), dir(45));
 		dot("$x$", (0,0), dir(-45), blue);
-		draw(CR(origin, 1.5), blue+dashed);
+		draw(circle((0,0), 1.5), blue+dashed);
 	\end{asy}
 \end{center}
 
@@ -320,10 +320,13 @@ Here are some examples.
 				pair C = rotate(90)*B;
 				pair D = rotate(90)*C;
 				draw(A--B--C--D--cycle);
-				dot(origin);
-				pair P = Drawing(dir(70));
-				pair Q = Drawing(extension(origin, P, A, B));
-				draw(origin--Q, dashed);
+				dot((0,0));
+				pair P = dir(70);
+				pair Q = extension((0,0), P, A, B);
+				draw((0,0)--Q, dashed);
+
+				dot(P);
+				dot(Q);
 			\end{asy}
 		\end{center}
 	\end{enumerate}
@@ -471,12 +474,14 @@ In this way we can define an $r$-neighborhood of a point.
 	\begin{asy}
 		size(4cm);
 		bigblob("$M$");
-		pair p = Drawing("p", (0.3,0.1), dir(-90));
+		pair p = (0.3,0.1);
 		real r = 1.8;
-		draw(CR(p,r), dashed);
+		draw(circle(p,r), dashed);
 		label("$M_r(p)$", p+r*dir(-65), dir(-65));
 		draw(p--(p+r*dir(130)));
 		label("$r$", midpoint(p--(p+r*dir(130))), dir(40));
+
+		dot("$p$", p, dir(-90));
 	\end{asy}
 \end{center}
 
@@ -513,9 +518,11 @@ This motivates:
 	\begin{asy}
 		size(5cm);
 		draw(unitcircle, dashed);
-		pair P = Drawing("p", (0.6,0.2), dir(-90));
-		draw(CR(P, 0.3), dotted);
-		MP("x^2+y^2<1", dir(45), dir(45));
+		pair P = (0.6,0.2);
+		draw(circle(P, 0.3), dotted);
+		label("$x^2+y^2<1$", dir(45), dir(45));
+
+		dot("$p$", P, dir(-90));
 	\end{asy}
 	\caption{The set of points $x^2+y^2<1$ in $\RR^2$ is open in $\RR^2$.}
 	\label{fig:example_open}
@@ -586,22 +593,27 @@ The whole upshot of this is:
 		\begin{asy}
 			size(12cm);
 			bigblob("$N$");
-			pair Y = Drawing("y", origin, dir(75));
+			pair Y = (0,0);
 			real eps = 1.5;
-			draw(CR(Y, eps), dotted);
-			label("$\varepsilon$", Drawing(Y--(Y+eps*dir(255))));
-			label("$V$",
-				Drawing(shift(-0.5,0)*rotate(190)*scale(3.2,2.8)*unitcircle, dashed));
-			add(shift( (13,0) ) * CC());
-			label("$f$", Drawing( (4.5,0)--(8,0), EndArrow));
+			draw(circle(Y, eps), dotted);
+			draw("$\varepsilon$", Y--(Y+eps*dir(255)));
+			draw("$V$", shift(-0.5,0)*rotate(190)*scale(3.2,2.8)*unitcircle, dashed);
+			dot("$y$", Y, dir(75));
+
+			picture prev = currentpicture.copy();
+			erase();
+			add(shift( (13,0) )*prev);
+			draw("$f$", (4.5,0)--(8,0), EndArrow);
 
 			bigblob("$M$");
 			real delta = 1.1;
-			pair X = Drawing("x", (-1.5,-0.5), dir(-45));
-			label("$\delta$", Drawing(X--(X+delta*dir(155))));
-			draw(CR(X, delta), dotted);
-			label("$U = f^{\text{pre}}(V)$",
-				Drawing(shift(-1.5,-0.3)*rotate(235)*scale(2.4,1.8)*unitcircle, dashed));
+			pair X = (-1.5,-0.5);
+			draw("$\delta$", X--(X+delta*dir(155)));
+			draw(circle(X, delta), dotted);
+			draw("$U = f^{\text{pre}}(V)$",
+				shift(-1.5,-0.3)*rotate(235)*scale(2.4,1.8)*unitcircle, dashed);
+
+			dot("$x$", X, dir(-45));
 		\end{asy}
 	\end{center}
 

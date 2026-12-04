@@ -39,15 +39,19 @@ We'd like to fuse\footnote{%
 	\begin{asy}
 		size(8cm);
 		bigblob("$X$");
-		pair A = Drawing("\gamma_1(0)", (-3,-1));
-		pair B = Drawing("\gamma_1(1) = \gamma_2(0)", (1,1), dir(90));
-		pair C = Drawing("\gamma_2(1)", (2,-2), dir(-90));
+		pair A = (-3,-1);
+		pair B = (1,1);
+		pair C = (2,-2);
 		path p = A..(-2,0)..(0,0.5)..B;
 		path q = B..(1.8,-0.5)..C;
 		draw(p, red, EndArrow);
 		draw(q, blue, EndArrow);
-		MP("\gamma_1", midpoint(p), dir(90));
-		MP("\gamma_2", midpoint(q), dir(0));
+		label("$\gamma_1$", midpoint(p), dir(90));
+		label("$\gamma_2$", midpoint(q), dir(0));
+
+		dot("$\gamma_1(0)$", A, S);
+		dot("$\gamma_1(1) = \gamma_2(0)$", B, dir(90));
+		dot("$\gamma_2(1)$", C, dir(-90));
 	\end{asy}
 \end{center}
 
@@ -85,28 +89,28 @@ It's just a matter of how fast we run in certain parts.
 \begin{center}
 	\begin{asy}
 		unitsize(6cm);
-		Drawing( unitsquare);
-		MP("0", (0,0), S);
-		MP("1", (1,0), S);
-		MP("\frac{1}{4}", (1/4, 0), S);
-		MP("\frac{1}{2}", (1/2, 0), S);
-		MP("0", (0,1), N);
-		MP("1", (1,1), N);
-		MP("\frac{3}{4}", (3/4, 1), N);
-		MP("\frac{1}{2}", (1/2, 1), N);
-		MP("\gamma_1", (1/8, 0), N);
-		MP("\gamma_2", (3/8, 0), N);
-		MP("\gamma_3", (3/4, 0), N);
-		MP("\gamma_1", (1/4, 1), S);
-		MP("\gamma_2", (5/8, 1), S);
-		MP("\gamma_3", (7/8, 1), S);
+		draw(unitsquare);
+		label("$0$", (0,0), S);
+		label("$1$", (1,0), S);
+		label("$\frac{1}{4}$", (1/4, 0), S);
+		label("$\frac{1}{2}$", (1/2, 0), S);
+		label("$0$", (0,1), N);
+		label("$1$", (1,1), N);
+		label("$\frac{3}{4}$", (3/4, 1), N);
+		label("$\frac{1}{2}$", (1/2, 1), N);
+		label("$\gamma_1$", (1/8, 0), N);
+		label("$\gamma_2$", (3/8, 0), N);
+		label("$\gamma_3$", (3/4, 0), N);
+		label("$\gamma_1$", (1/4, 1), S);
+		label("$\gamma_2$", (5/8, 1), S);
+		label("$\gamma_3$", (7/8, 1), S);
 
-		MP("\boxed{\gamma_1 \ast \left( \gamma_2 \ast \gamma_3 \right)}", (0.5,1.2), origin);
-		MP("\boxed{\left( \gamma_1 \ast \gamma_2 \right) \ast \gamma_3}", (0.5,-0.2), origin);
+		label("$\boxed{\gamma_1 \ast \left( \gamma_2 \ast \gamma_3 \right)}$", (0.5,1.2));
+		label("$\boxed{\left( \gamma_1 \ast \gamma_2 \right) \ast \gamma_3}$", (0.5,-0.2));
 
-		Drawing((1/4,0)--(1/2,1), blue);
-		Drawing((1/2,0)--(3/4,1), blue);
-		Drawing( (1/2,0)--(1/2,1), dotted);
+		draw((1/4,0)--(1/2,1), blue);
+		draw((1/2,0)--(3/4,1), blue);
+		draw((1/2,0)--(1/2,1), dotted);
 	\end{asy}
 \end{center}
 
@@ -142,10 +146,12 @@ so now I'm going to specialize to a certain type of path.
 \begin{center}
 	\begin{asy}
 		bigblob("$X$");
-		pair A = Drawing("x_0", (-1,0), dir(100));
+		pair A = (-1,0);
 		path p = A..(1,1)..(2,0)..(0.5,-1)..(-1.5,-0.5)..cycle;
 		draw(p, blue, EndArrow);
-		MP("\gamma", midpoint(p), dir(-20));
+		label("$\gamma$", midpoint(p), dir(-20));
+
+		dot("$x_0$", A, dir(100));
 	\end{asy}
 \end{center}
 
@@ -271,7 +277,7 @@ as the meteor from \Cref{sec:meteor}.
 		\begin{asy}
 			draw( shift( (1,0) ) * unitcircle, grey + 5 );
 			draw( shift( (-1,0) ) * unitcircle, grey + 5 );
-			dot(origin);
+			dot((0,0));
 			path g = dir(20)..dir(100)..dir(180)..dir(260)..dir(340);
 			draw( shift( (1,0) ) * scale(0.8) * reflect(dir(90),dir(-90)) * g, blue, EndArrow );
 			draw( shift( (-1,0) ) * scale(0.8) * g, red, EndArrow );
@@ -299,12 +305,15 @@ Before you read the proof, see if you can guess the isomorphism based just on th
 	\begin{asy}
 		size(7cm);
 		bigblob("$X$");
-		pair A = Drawing("x_1", (-1.5,0), dir(180));
-		pair B = Drawing("x_2", (1.5,0), dir(0));
+		pair A = (-1.5,0);
+		pair B = (1.5,0);
 		draw(A..(-2.5,-0.8)..(-2.5,0.9)..cycle, blue);
 		draw(B..(2.2,-1.1)..(2.4,0.8)..cycle, blue);
 		draw(A--B, red+dashed, Arrows);
-		label("$\alpha$/$\overline{\alpha}$", origin, dir(90));
+		label("$\alpha$/$\overline{\alpha}$", (0,0), dir(90));
+
+		dot("$x_1$", A, dir(180));
+		dot("$x_2$", B, dir(0));
 	\end{asy}
 \end{center}
 \begin{proof}

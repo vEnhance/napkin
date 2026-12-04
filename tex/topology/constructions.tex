@@ -28,10 +28,12 @@ while $D^1$ can be thought of as the interval $[-1,1]$.
 		dot(dir(180), red+4);
 		label("$S^0$", dir(0), dir(90), red);
 		label("$D^1$", dir(0)--dir(180), blue);
-		add(shift(-4,0)*CC());
+		picture prev = currentpicture.copy();
+		erase();
+		add(shift(-4,0)*prev);
 		unitsize(2cm);
 		filldraw(unitcircle, lightblue+opacity(0.2), red);
-		label("$D^2$", origin, blue);
+		label("$D^2$", (0,0), blue);
 		label("$S^1$", dir(45), dir(45), red);
 	\end{asy}
 \end{center}
@@ -74,7 +76,9 @@ so here are some examples.
 			dot("$-1$", dir(0), dir(90), red+4);
 			dot("$1$", dir(180), dir(90), red+4);
 			label("$D^1$", dir(0)--dir(180), blue);
-			add(shift(-4,0)*CC());
+			picture prev = currentpicture.copy();
+			erase();
+			add(shift(-4,0)*prev);
 			unitsize(2cm);
 			draw(unitcircle, blue);
 			label("$S^1 \approx D^1 / {\sim}$", dir(45), dir(45), blue);
@@ -248,7 +252,7 @@ and $Y$ are fused together only at a single base point.
 			draw(shift(-1,0)*unitcircle);
 			draw(shift(1,0)*unitcircle);
 			dotfactor *= 1.4;
-			dot(origin);
+			dot((0,0));
 		\end{asy}
 	\end{center}
 \end{example}
@@ -320,7 +324,7 @@ We say that $X$ is \vocab{finite} if only finitely many cells were used.
 			label("$e_b^0$", dir(-90), dir(-90), blue);
 			label("$e_c^1$", dir(0), dir(0), heavygreen);
 			label("$e_d^1$", dir(180), dir(180), heavygreen);
-			label("$e^2$", origin, origin);
+			label("$e^2$", (0,0));
 		\end{asy}
 		\qquad
 		\begin{asy}
@@ -330,7 +334,7 @@ We say that $X$ is \vocab{finite} if only finitely many cells were used.
 			dot(dir(90), blue);
 			label("$e^0$", dir(90), dir(90), blue);
 			label("$e^1$", dir(-90), dir(-90), heavygreen);
-			label("$e^2$", origin, origin);
+			label("$e^2$", (0,0));
 		\end{asy}
 	\end{center}
 \end{example}
@@ -417,7 +421,7 @@ The torus can be realized as a CW complex with
 			label("$e^1_a$", 2*dir(180), dir(180), blue);
 			label("$e^1_b$", 2*dir(0), dir(0), red);
 			dotfactor *= 1.4;
-			dot("$e^0$", origin, dir(0));
+			dot("$e^0$", (0,0), dir(0));
 		\end{asy}
 	\end{center}
 	\ii A $2$-skeleton with a single $2$-cell $e^2$,
@@ -432,11 +436,11 @@ The torus can be realized as a CW complex with
 			size(3cm);
 			fill(unitcircle, yellow+opacity(0.2));
 			defaultpen(linewidth(1));
-			draw(arc(origin, 1, 45, 135), blue, MidArrow);
-			draw(arc(origin, 1, 315, 225), blue, MidArrow);
-			draw(arc(origin, 1, 135, 225), red, MidArrow);
-			draw(arc(origin, 1, 45, -45), red, MidArrow);
-			label("$e^2$", origin, origin);
+			draw(arc((0,0), 1, 45, 135), blue, MidArrow);
+			draw(arc((0,0), 1, 315, 225), blue, MidArrow);
+			draw(arc((0,0), 1, 135, 225), red, MidArrow);
+			draw(arc((0,0), 1, 45, -45), red, MidArrow);
+			label("$e^2$", (0,0));
 		\end{asy}
 	\end{center}
 \end{itemize}
@@ -524,7 +528,7 @@ its circumference identified with the other half:
 		draw(dir(90)..dir(180)..dir(-90), purple, MidArrow);
 		dot(dir(90));
 		dot(dir(-90));
-		label("$\mathbb{RP}^2$", origin, origin);
+		label("$\mathbb{RP}^2$", (0,0));
 	\end{asy}
 	\qquad
 	\begin{asy}
@@ -535,7 +539,7 @@ its circumference identified with the other half:
 		fill(unitcircle, yellow+opacity(0.2));
 		dot(dir(90));
 		opendot(dir(-90));
-		label("$\mathbb{RP}^2$", origin, origin);
+		label("$\mathbb{RP}^2$", (0,0));
 	\end{asy}
 \end{center}
 
@@ -604,7 +608,7 @@ As a possibly helpful example, we give all three pictures of $\RP^1$.
 			size(7cm);
 			filldraw(unitcircle, lightblue+opacity(0.2), heavyblue+opacity(0.4));
 			label("$S^1$", dir(225), dir(225), lightblue);
-			dot("$\vec 0$", origin, dir(45));
+			dot("$\vec 0$", (0,0), dir(45));
 			pair X1 = (-2.1,1);
 			pair X2 = (1.9,1);
 			draw(X1--X2, heavyred, Arrows);

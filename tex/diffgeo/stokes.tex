@@ -112,7 +112,9 @@ Picture:
 		draw(p--p1, red, EndArrow);
 		draw(p--p2, red, EndArrow);
 
-		add(scale(0.8)*shift(14*dir(180))*CC());
+		picture prev = currentpicture.copy();
+		erase();
+		add(scale(0.8)*shift(14*dir(180))*prev);
 		bigblob("$U'$");
 		pair q = (-0.5,0.5);
 		dot("$q = \phi(p)$", q, dir(90), blue);
@@ -410,11 +412,11 @@ Here's how we do it in general.
 
 			pair O = (9,1);
 			pair P = O + 2*dir(0);
-			fill(CP(O,P), palecyan);
+			fill(circle(O, abs(P-O)), palecyan);
 			real eps = 0.3;
 			draw(shift(0,eps) * (O--P), e1, EndArrow, Margins);
 			draw(shift(0,-eps) * (P--O), e3, EndArrow, Margins);
-			draw(CP(O,P), e2, EndArrow, Margins);
+			draw(circle(O, abs(P-O)), e2, EndArrow, Margins);
 			dot(O, e4+4);
 		\end{asy}
 	\end{center}

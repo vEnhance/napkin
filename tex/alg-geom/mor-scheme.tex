@@ -29,16 +29,18 @@ for every open set $U$.
 		size(13cm);
 		bigblob("$X$");
 		pair p = (0.5,0);
-		filldraw(CR(p, 1), opacity(0.2)+lightgreen, deepgreen+dashed);
+		filldraw(circle(p, 1), opacity(0.2)+lightgreen, deepgreen+dashed);
 		label("$\pi^{\text{pre}}(U)$", p+dir(135), dir(135), deepgreen);
 
 		transform t = scale(0.8) * shift(14*dir(180));
-		add(t * CC());
+		picture prev = currentpicture.copy();
+		erase();
+		add(t*prev);
 		p = t*p;
 
 		bigblob("$Y$");
 		pair q = (0,0.5);
-		filldraw(CR(q, 1.2), opacity(0.2)+lightred, red+dashed);
+		filldraw(circle(q, 1.2), opacity(0.2)+lightred, red+dashed);
 		label("$U$", q+1.2*dir(45), dir(45), red);
 
 		draw( (-9,0.5)--(-3,0.5), EndArrow);
@@ -132,7 +134,7 @@ an assignment of each germ at $q$ to a germ at $p$.
 	draw(qg--pg, deepgreen, EndArrow, Margin(4,4));
 	label("$\pi^\sharp_p$", midpoint(qg--pg), dir(90), deepgreen);
 	draw( (-1.5,0)--(1.5,0), deepgreen, EndArrow );
-	label("$\pi$", origin, dir(-90), deepgreen);
+	label("$\pi$", (0,0), dir(-90), deepgreen);
 \end{asy}
 \end{center}
 Again, compare this to the pullback picture:
@@ -720,12 +722,14 @@ The intuition is that $\OO_U(U) = k[x,y]$, but $U$ is not the plane.
 		draw( (0,-3)--(0,3), red );
 		draw( (-3,0)--(3,0), red );
 		fill(box( (-3,-3), (3,3) ), opacity(0.2)+lightcyan);
-		opendot(origin, blue+1.5);
+		opendot((0,0), blue+1.5);
 		label("$\mathcal V(x)$", (3,0), dir(135), red);
 		label("$\mathcal V(y)$", (0,3), dir(-45), red);
 		label("$U$", (0,3), dir(90), deepcyan);
 		label("$\mathcal O_U(U) = k[x,y]$", (0,-3), dir(-90), deepcyan);
-		add(shift(-8,0)*CC());
+		picture prev = currentpicture.copy();
+		erase();
+		add(shift(-8,0)*prev);
 		fill(box( (-3,-3), (3,3) ), opacity(0.2)+lightblue);
 		path a = (-3,-1)..(-1,0.7)..(0.2,0.5)..(2,1)..(3,0.8);
 		path b = (-0.5,-3)..(0.4,-1)..(0.2,0.5)..(-0.4,2)..(-0.7,3);

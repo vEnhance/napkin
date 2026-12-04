@@ -107,7 +107,7 @@ Before starting, we state:
 		path blob=(0, 0){right}..(2, 2)..{down}cycle;
 		fill(shift(A)*blob, lightcyan);
 		label("$X/A$", A+(-1, 1));
-		fill(shift(A)*reflect(origin, (0, 1))*blob, lightgreen);
+		fill(shift(A)*reflect((0,0), (0, 1))*blob, lightgreen);
 		dot(A, red, L=Label("$A/A$", align=S));
 		label("$\longrightarrow$");
 		pair B=(-2.6, 0);
@@ -527,7 +527,7 @@ as well as the Klein bottle and other spaces.
 			label("$e^1_a$", 2*dir(180), dir(180), blue);
 			label("$e^1_b$", 2*dir(0), dir(0), red);
 			dotfactor *= 1.4;
-			dot("$e^0$", origin, dir(0));
+			dot("$e^0$", (0,0), dir(0));
 		\end{asy}
 	\end{center}
 	The cellular chain complex is

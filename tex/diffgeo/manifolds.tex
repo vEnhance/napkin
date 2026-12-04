@@ -72,9 +72,9 @@ Here is a picture of an atlas for $S^1$, with two open sets.
 		draw(unitcircle, black+2);
 		label("$S^1$", dir(45), dir(45));
 		real R = 0.1;
-		draw(arc(origin,1-R,-100,100), red);
+		draw(arc((0,0),1-R,-100,100), red);
 		label("$U_2$", (1-R)*dir(0), dir(180), red);
-		draw(arc(origin,1+R,80,280), blue);
+		draw(arc((0,0),1+R,80,280), blue);
 		label("$U_1$", (1+R)*dir(180), dir(180), blue);
 		dotfactor *= 2;
 		pair A = opendot( (-3, -2), blue );
@@ -150,13 +150,13 @@ of each $E_1$ and $E_2$:
 	\begin{asy}
 		size(8cm);
 		draw(unitcircle, black);
-		draw(arc(origin, 1, 80, 100), heavygreen+2);
-		draw(arc(origin, 1, -100, -80), heavygreen+2);
+		draw(arc((0,0), 1, 80, 100), heavygreen+2);
+		draw(arc((0,0), 1, -100, -80), heavygreen+2);
 		label("$S^1$", dir(45), dir(45));
 		real R = 0.1;
-		draw(arc(origin,1-R,-100,100), red);
+		draw(arc((0,0),1-R,-100,100), red);
 		label("$U_2$", (1-R)*dir(0), dir(180), red);
-		draw(arc(origin,1+R,80,280), blue);
+		draw(arc((0,0),1+R,80,280), blue);
 		label("$U_1$", (1+R)*dir(180), dir(180), blue);
 		dotfactor *= 2;
 		pair A = opendot( (-3, -2), blue );

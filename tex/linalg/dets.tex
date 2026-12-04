@@ -85,14 +85,14 @@ What is $ad-bc$? You might already recognize it:
 \begin{asy}
 	pair v = (4,1);
 	pair w = (2,3);
-	dot("$0$", origin, dir(225));
+	dot("$0$", (0,0), dir(225));
 	dot("$v = ae_1 + be_2$", v, dir(-45), red);
 	dot("$w = ce_1 + de_2$", w, dir(135), red);
 	dot("$v+w$", v+w, dir(45));
 	label("$ad-bc$", (v+w)/2, blue);
-	fill(origin--v--(v+w)--w--cycle, opacity(0.1)+lightcyan);
-	draw(origin--v, EndArrow, Margins);
-	draw(origin--w, EndArrow, Margins);
+	fill((0,0)--v--(v+w)--w--cycle, opacity(0.1)+lightcyan);
+	draw((0,0)--v, EndArrow, Margins);
+	draw((0,0)--w, EndArrow, Margins);
 	draw(v--(v+w), EndArrow, Margins);
 	draw(w--(v+w), EndArrow, Margins);
 \end{asy}
