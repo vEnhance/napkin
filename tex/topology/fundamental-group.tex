@@ -489,6 +489,30 @@ then you can essentially compute \emph{any} homotopy classes.
 Thus, computing $\pi_n(S^m)$ is sort of a lost cause in general,
 and the mixture of chaos and pattern in the above table is a testament to this.
 
+\begin{remark}[Whitehead's theorem]
+	The next section defines homotopy equivalent spaces
+	(\Cref{def:homotopy_equiv})
+	and proves they have isomorphic homotopy groups
+	(\Cref{thm:fundgrp_homotopy_invariant}).
+	A partial converse holds for CW complexes
+	(we won't prove it here; see \cite[Theorem 4.5]{ref:hatcher}).
+	Let $f \colon (X, x_0) \to (Y, y_0)$ be a continuous map
+	between path-connected CW complexes.
+	Composition with $f$ induces homomorphisms
+	$f_\sharp \colon \pi_n(X, x_0) \to \pi_n(Y, y_0)$,
+	just as for $\pi_1$.
+	If $f_\sharp$ is an isomorphism for all $n \ge 1$,
+	then $f$ is a homotopy equivalence
+	(there is a continuous $g \colon Y \to X$
+	as in \Cref{def:homotopy_equiv}).
+
+	Note that the isomorphisms really have to come from a map $f$.
+	Just having $\pi_n(X) \cong \pi_n(Y)$ for every $n$ isn't enough.
+	For example, $S^2 \times \RP^3$ and $\RP^2 \times S^3$
+	have isomorphic homotopy groups,
+	but they aren't homotopy equivalent.
+\end{remark}
+
 \section{Homotopy equivalent spaces}
 \prototype{A disk is homotopy equivalent to a point, an annulus is homotopy equivalent to $S^1$.}
 Up to now I've abused notation and referred to ``path homotopy'' as just ``homotopy'' for two paths.
