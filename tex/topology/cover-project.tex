@@ -689,5 +689,80 @@ corresponding to $H_1$.
 % its extension to group actions are ``pretty much all there is to know
 % about covering projections''.
 
+\section{(Optional) Applications of $\pi_1(S^1) \cong \ZZ$}
+Now that we know $\pi_1(S^1) \cong \ZZ$,
+we can prove two classic theorems (following \cite[Theorems 1.8 and 1.9]{ref:hatcher}).
+First up is the fundamental theorem of algebra:
+\begin{theorem}[Fundamental theorem of algebra]
+	Every nonconstant polynomial $P(z)$ with coefficients in $\CC$ has a root in $\CC$.
+\end{theorem}
+\begin{proof}
+	Dividing by the leading coefficient, we may assume $P$ is monic of degree $n \ge 1$:
+	\[ P(z) = z^n + a_1 z^{n-1} + \dots + a_n. \]
+	Assume for contradiction that $P(z) \neq 0$ for all $z \in \CC$.
+	For each real number $r \ge 0$,
+	define a loop $f_r \colon [0,1] \to S^1 \subseteq \CC$ based at $1$ by
+	\[ f_r(s) = \frac{P(r e^{2\pi i s}) / P(r)}{\abs{P(r e^{2\pi i s}) / P(r)}}. \]
+	For each $r > 0$, varying the radius from $0$ to $r$
+	gives a homotopy of loops at $1$ from $f_0$ to $f_r$.
+	Since $f_0$ is the constant loop at $1$, every loop $f_r$ is nulhomotopic.
+
+	Now fix $r > \max(1, \abs{a_1} + \dots + \abs{a_n})$.
+	Since $r > 1$, for $\abs{z} = r$ we have $r^{n-k} \le r^{n-1}$ for each $1 \le k \le n$, so
+	\[ \abs{z^n} = r^n > (\abs{a_1} + \dots + \abs{a_n}) r^{n-1}
+		\ge \abs{a_1 z^{n-1}} + \dots + \abs{a_n} \ge \abs{a_1 z^{n-1} + \dots + a_n}. \]
+	Thus for every $t \in [0,1]$, the polynomial $P_t(z) = z^n + t(a_1 z^{n-1} + \dots + a_n)$
+	never vanishes on the circle $\abs{z} = r$.
+	Replacing $P$ by $P_t$ in $f_r$ and letting $t$ run from $1$ to $0$
+	gives a homotopy of loops at $1$ from $f_r$ to $\omega_n(s) = e^{2\pi i n s}$.
+
+	Under the universal cover $\RR \to S^1$ ($\theta \mapsto e^{2\pi i \theta}$),
+	the unique lift of $\omega_n$ starting at $0$ is $s \mapsto ns$, which ends at $n \in \ZZ$.
+	So the lifting correspondence $\Phi \colon \pi_1(S^1, 1) \to \ZZ$ sends $[\omega_n]$ to $n$.
+	On the other hand, $\omega_n \simeq f_r \simeq f_0$ is nulhomotopic,
+	so $\Phi([\omega_n]) = 0$.
+	Therefore $n = 0$, contradicting $n \ge 1$.
+\end{proof}
+
+Our second application is the two-dimensional case of the Brouwer fixed point theorem.
+\begin{theorem}[Brouwer fixed point theorem in dimension $2$]
+	Every continuous map $h \colon D^2 \to D^2$ has a fixed point,
+	i.e.\ a point $x \in D^2$ with $h(x) = x$.
+\end{theorem}
+\begin{proof}
+	Assume for contradiction that $h(x) \neq x$ for all $x \in D^2$.
+	For each $x \in D^2$,
+	let $r(x) \in S^1$ be the point where the ray from $h(x)$ through $x$ leaves $D^2$.
+	\begin{center}
+		\begin{asy}
+			size(4.5cm);
+			filldraw(unitcircle, lightblue+opacity(0.2), black);
+			pair H = (0.35, 0.3);
+			pair X = (-0.15, -0.05);
+			pair R = intersectionpoint(H--(H + 4*(X - H)), unitcircle);
+			draw(H--R, blue, EndArrow);
+			dot("$h(x)$", H, dir(-45));
+			dot("$x$", X, dir(-50));
+			dot("$r(x)$", R, unit(R));
+			label("$S^1$", dir(45), dir(45));
+		\end{asy}
+	\end{center}
+	Since $h$ is continuous and $h(x) \neq x$ everywhere,
+	this ray varies continuously, giving a continuous map $r \colon D^2 \to S^1$.
+	Moreover, if $x \in S^1$, the ray leaves $D^2$ right at $x$, so $r(x) = x$.
+	(A continuous map $r \colon D^2 \to S^1$ fixing $S^1$ pointwise
+	is called a \vocab{retraction} of $D^2$ onto $S^1$.)
+
+	Let $\iota \colon S^1 \injto D^2$ be the inclusion map, and fix a basepoint $x_0 \in S^1$.
+	Since $r(x_0) = x_0$, passing to fundamental groups gives homomorphisms
+	\[ \pi_1(S^1, x_0) \taking{\iota_\sharp} \pi_1(D^2, x_0) \taking{r_\sharp} \pi_1(S^1, x_0) \]
+	whose composition sends $[\gamma]$ to $[r \circ \iota \circ \gamma] = [\gamma]$
+	(because $r \circ \iota = \id_{S^1}$).
+	Thus $r_\sharp \circ \iota_\sharp$ is the identity on $\pi_1(S^1, x_0) \cong \ZZ$.
+	On the other hand, $D^2$ is contractible, so $\pi_1(D^2, x_0)$ is the trivial group.
+	A composition $\ZZ \to 0 \to \ZZ$ sends every element to $0$
+	and cannot be the identity on $\ZZ$, contradiction.
+\end{proof}
+
 \section{\problemhead}
 \todo{problems}
