@@ -1,4 +1,4 @@
-\chapter{Stopped martingales (TO DO)}
+\chapter{Stopped martingales}
 \label{ch:martingales}
 \section{How to make money almost surely}
 We now take our newfound knowledge of measure theory to a casino.
@@ -372,7 +372,18 @@ More fine print:
 	on a probability-zero set anyway?)
 \end{abuse}
 
-\todo{properties}
+\begin{proposition}[Basic properties of conditional expectation]
+	Let $X$ be integrable and let $\SF \subseteq \SA$ be a sub-$\sigma$-algebra.
+	Then
+	\begin{enumerate}[(a)]
+		\ii $\EE[\EE(X\mid\SF)] = \EE[X]$.
+		\ii If $\SG \subseteq \SF$, then
+		$\EE(\EE(X\mid\SF)\mid\SG)=\EE(X\mid\SG)$ almost surely.
+		\ii If $Z$ is bounded and $\SF$-measurable, then
+		$\EE(ZX\mid\SF)=Z\EE(X\mid\SF)$ almost surely.
+	\end{enumerate}
+\end{proposition}
+These follow directly from the defining integral identity for conditional expectation. For example, integrating $\EE(X\mid\SF)$ over the whole space gives (a); integrating over any event in $\SG$ gives (b); and for (c), first check the identity for simple $\SF$-measurable $Z$ and then approximate a bounded $Z$ by simple functions.
 
 \section{Supermartingales}
 \prototype{Visiting a casino is a supermartingale, assuming house odds.}
@@ -389,14 +400,14 @@ More fine print:
 		\ii $X_n$ is measurable with respect to $\SF_n$; and
 		\ii for each $n = 1, 2, \dots$ the inequality
 		\[ \EE(X_n \mid \SF_{n-1}) \le X_{n-1} \]
-		holds for all $\omega \in \Omega$.
+		holds almost surely.
 	\end{itemize}
 
 	In a \vocab{submartingale} the inequality $\le$ is replaced with $\ge$,
 	and in a \vocab{martingale} it is replaced by $=$.
 \end{definition}
 
-\todo{what's the etymology of the term?}
+
 
 \begin{abuse}
 	[No one uses that filtration thing anyways]
@@ -589,6 +600,7 @@ Here's the compiled machine code.
 	Let $X_0$, $X_1$, \dots\ be a supermartingale on a probability space $\Omega$,
 	with respect to a filtration $\SF_0 \subseteq \SF_1 \subseteq \cdots$.
 	Let $\tau$ be a stopping time with respect to this filtration.
+	Assume also that $\tau<\infty$ almost surely.
 	Suppose that \emph{any} of the following hypotheses are true,
 	for some constant $C$:
 	\begin{enumerate}[(a)]
@@ -610,7 +622,28 @@ The last equation can be cheekily expressed as
 ``the only winning move is not to play''.
 
 \begin{proof}
-	\todo{do later tonight}  % *eventually
+	By the proposition on stopped supermartingales, $(X_{\tau\wedge n})_{n\ge0}$ is a supermartingale, so
+	$\EE[X_{\tau\wedge n}]\le\EE[X_0]$ for every $n$.
+
+	Under (a), for every integer $N\ge C$, $X_{\tau\wedge N}=X_\tau$ almost surely, and the conclusion follows.
+
+	Under (b), the stopped variables are bounded in absolute value by $C$. Doob's supermartingale convergence theorem gives an almost-sure limit; since $\tau<\infty$ almost surely, the limit is $X_\tau$. Dominated convergence then gives
+	$\EE[X_\tau]=\lim_n\EE[X_{\tau\wedge n}]\le\EE[X_0]$.
+
+	Under (c), $\EE[\tau]<\infty$ implies $\tau<\infty$ almost surely. For each $n$, the event $\{\tau\ge n\}$ belongs to $\SF_{n-1}$. Therefore
+	\begin{align*}
+		\sum_{n\ge1}\EE\!\left[\mathbf 1_{\{\tau\ge n\}}|X_n-X_{n-1}|\right]
+		&\le C\sum_{n\ge1}\Pr(\tau\ge n) \\
+		&= C\EE[\tau]<\infty.
+	\end{align*}
+	So the stopped increment series is absolutely integrable, and we may sum its expectations:
+	\begin{align*}
+		\EE[X_\tau]
+		&=\EE[X_0]+\sum_{n\ge1}\EE\!\left[\mathbf 1_{\{\tau\ge n\}}(X_n-X_{n-1})\right] \\
+		&\le \EE[X_0],
+	\end{align*}
+	because $\mathbf 1_{\{\tau\ge n\}}$ is $\SF_{n-1}$-measurable and
+	$\EE[X_n-X_{n-1}\mid\SF_{n-1}]\le0$ almost surely. This proves the theorem in all three cases.
 \end{proof}
 
 \begin{exercise}
@@ -640,10 +673,8 @@ However:
 This finally let us calculate something --- if we can compute $\EE[X_0]$ and write the result as
 $\EE[X_\tau]$ for some martingale, then we can solve the problem!
 
-\section{Fun applications of optional stopping (TO DO)}
-%% for 18.A34 we can do the random walk example
-We now give three problems which showcase some of the power of
-the results we have developed so far.
+\section{Fun applications of optional stopping}
+We now give three problems which showcase some of the power of optional stopping.
 
 \subsection{The ballot problem}
 Suppose Alice and Bob are racing in an election;
@@ -773,13 +804,26 @@ Therefore $\EE[X_\tau]$ is exactly the probability we need to calculate, so we'r
 \end{remark}
 
 \subsection{ABRACADABRA}
-To be written.
+Suppose each keystroke is independent and uniformly distributed over the 26 letters A--Z. Let $T$ be the number of keystrokes up to and including the first occurrence of ABRACADABRA as a consecutive block. Then
+\[ \EE[T]=26^{11}+26^4+26. \]
+To see this, before every keystroke a gambler arrives and bets one dollar on the next letter being A. After a correct guess, the gambler reinvests the full fortune on the next required letter of the target word. Each successful guess multiplies the fortune by 26.
+
+Let $S_n$ be the combined fortune of all gamblers after $n$ keystrokes. Conditional on the first $n$ letters, each existing gambler has expected gain zero on the next letter, and one new dollar enters. Thus $S_n-n$ is a martingale.
+
+The first occurrence time $T$ is a stopping time. Its expectation is finite because disjoint blocks of 11 letters independently equal ABRACADABRA with probability $26^{-11}$, so the first successful block has geometric waiting time. At time $T$, the gamblers whose correctly guessed suffixes remain alive are exactly those matching the word's self-overlaps: A, ABRA, and the entire word. Their fortunes sum to $S_T=26+26^4+26^{11}$.
+
+At most 11 gamblers can be active at any time, each with fortune at most $26^{11}$, so the one-step change of $S_n-n$ is bounded. Since $\EE[T]<\infty$, the finite-bets case of optional stopping applies to $S_n-n$ and gives $\EE[S_T-T]=0$. Hence $\EE[T]=\EE[S_T]=26+26^4+26^{11}$. The extra terms come from the word's self-overlaps.
 
 \url{https://www.jeremykun.com/2014/03/03/martingales-and-the-optional-stopping-theorem/}
 
-
 \subsection{USA TST 2018}
-To be written.
+Classify all functions $f \colon \ZZ^2 \to [0,1]$ satisfying
+\[ f(x,y)=\frac{f(x-1,y)+f(x,y-1)}2. \]
+Every constant function works. To show these are the only solutions, interpret the equation as saying $f(Z_n)$ is a martingale along a random walk $Z_n$ that at each step moves left or down with equal probability.
+
+Take two starting points $z,z'$ on the same diagonal, so their coordinate sums agree. Run independent walks $Z_n,Z'_n$ until they meet, then use the same moves for both walks thereafter. Their coordinate sums remain equal. Before they meet, the difference of their first coordinates is a lazy symmetric random walk on $\ZZ$; deleting its holding steps gives a simple symmetric walk, which hits zero almost surely. Hence the meeting time $\tau$ is finite almost surely.
+
+The difference $M_n=f(Z_n)-f(Z'_n)$ is a martingale bounded in absolute value by 1. For each fixed $N$, optional stopping at the bounded time $N\wedge\tau$ gives $\EE[M_{N\wedge\tau}]=M_0$. As $N\to\infty$, the stopped difference tends almost surely to zero and remains bounded, so dominated convergence gives $M_0=0$. Thus $f$ is constant on every diagonal $x+y=s$. Write $f(x,y)=g(x+y)$; the original equation now gives $g(s)=g(s-1)$, so $f$ is constant everywhere.
 
 \url{https://aops.com/community/p9513099}
 
@@ -816,6 +860,13 @@ To be written.
 		Let $r_n$ denote the fraction of marbles which are red.
 		Show that $r_n$ is a martingale.
 	\end{enumerate}
+	\begin{sol}
+		For the urn, condition on the current composition after $n$ turns. If the red fraction is $r_n=r$, then the next marble is red with probability $r$. After a red draw, the red fraction becomes $(r(n+2)+1)/(n+3)$; after a blue draw it becomes $r(n+2)/(n+3)$. Therefore
+		\[
+		\EE[r_{n+1}\mid\mathcal F_n]
+		=r\frac{r(n+2)+1}{n+3}+(1-r)\frac{r(n+2)}{n+3}=r=r_n.
+		\]
+	\end{sol}
 \end{problem}
 
 \begin{problem}
@@ -832,12 +883,15 @@ To be written.
 		For the martingale-based solution,
 		show that the fraction of red cards in the deck at time $n$ is a martingale.
 	\end{hint}
+	\begin{sol}
+		After $n\le 51$ cards have been revealed, let $R_n$ be the number of red cards remaining and set $Q_n=R_n/(52-n)$, the chance that the next card is red given what has been revealed. The fraction $Q_n$ is a martingale and is bounded between $0$ and $1$. A strategy based only on the revealed cards chooses a stopping time $\tau\le51$ (if it would otherwise wait to the end, set $\tau=51$). Bounded optional stopping gives $\EE[Q_\tau]=Q_0=1/2$. Given the information at time $\tau$, the chance of winning by stopping then is exactly $Q_\tau$. Thus every strategy wins with probability $1/2$, and this value is attainable by stopping immediately.
+	\end{sol}
 \end{problem}
 
 \begin{problem}
 	[Wald's identity]
 	Let $\mu$ be a real number.
-	Let $X_1$, $X_2$, \dots\ be independent random variables
+	Let $X_1$, $X_2$, \dots\ be i.i.d. integrable random variables
 	on a probability space $\Omega$ with mean $\mu$.
 	Finally let $\tau \colon \Omega \to \{1, 2, \dots\}$
 	be a stopping time such that $\mathbb E[\tau] < \infty$,
@@ -845,6 +899,20 @@ To be written.
 
 	Prove that
 	\[ \EE[X_1 + X_2 + \dots + X_\tau] = \mu \EE[\tau]. \]
+	\begin{sol}
+		Write the stopped sum as $\sum_{j\ge1}X_j\mathbf 1_{\{\tau\ge j\}}$. Since $\tau$ is a stopping time, $\{\tau\ge j\}$ is determined by $X_1,\dots,X_{j-1}$, and is therefore independent of $X_j$. Also, by Tonelli's theorem,
+		\[
+		\sum_{j\ge1}\EE\bigl[|X_j|\mathbf 1_{\{\tau\ge j\}}\bigr]
+		=\EE[|X_1|]\sum_{j\ge1}\Pr(\tau\ge j)
+		=\EE[|X_1|]\EE[\tau]<\infty.
+		\]
+		So expectation may be interchanged with the sum. Independence now gives
+		\[
+		\EE\!\left[\sum_{j=1}^{\tau}X_j\right]
+		=\sum_{j\ge1}\EE[X_j]\Pr(\tau\ge j)
+		=\mu\EE[\tau].
+		\]
+	\end{sol}
 \end{problem}
 
 \begin{problem}
@@ -858,18 +926,36 @@ To be written.
 		\ii Find the expected value of the amount of time
 		it takes to reach either endpoint.
 	\end{enumerate}
+
+	\begin{sol}
+		Shift the interval $[-17,8]$ to $[0,25]$; the starting state is 17. Let $\tau$ be the first time the walk reaches an endpoint. From any interior state, 25 consecutive steps in the same direction force an exit, an event of probability $2^{-25}$. Applying this in successive blocks shows $\tau<\infty$ almost surely. The exit probability $u_j$ satisfies $u_0=0$, $u_{25}=1$, and $u_j=(u_{j-1}+u_{j+1})/2$, so $u_j=j/25$ and $u_{17}=17/25$.
+
+		For the expected exit time, the walk $S_n$ and $S_n^2-n$ are martingales. Optional stopping at $\tau\wedge N$, followed by $N\to\infty$, gives $\EE[S_\tau]=17$ and $\EE[S_\tau^2]-\EE[\tau]=17^2$. The exit position is 25 with probability $17/25$ and 0 otherwise, so $\EE[S_\tau^2]=25^2(17/25)=425$. Therefore $\EE[\tau]=425-289=136$ steps.
+	\end{sol}
 \end{problem}
 
 \begin{problem}
 	[Biased drunkard's walk]
 	Let $0 < p < 1$ be a real number.
 	An ant starts at $0$ on a number line,
-	and walks left or right one unit with probability $p$.
+	and walks one unit to the right with probability $p$
+	and one unit to the left with probability $1-p$.
 	It stops once it reaches either $-17$ or $+8$.
 	Find the probability it reaches $+8$ first.
 	\begin{hint}
 		Use \Cref{exer:martingale}.
 	\end{hint}
+	\begin{sol}
+		Shift the interval to $[0,25]$, so the walk starts at 17. Let $\tau$ be the first hitting time of an endpoint. It is finite almost surely: in each block of 25 steps, the event of 25 consecutive right steps has probability $p^{25}>0$ and forces exit, giving a geometric tail.
+
+		If $p=\tfrac12$, the stopped position is a bounded martingale, so optional stopping gives $25u=17$, where $u$ is the probability of hitting 25 first. Thus $u=17/25$.
+
+		If $p\ne\tfrac12$, set $r=(1-p)/p$. Then $r^{S_n}$ is a martingale for the shifted walk. Since the stopped process is bounded, optional stopping gives
+		\[ r^{17}=\EE[r^{S_\tau}]=u r^{25}+(1-u). \]
+		Solving,
+		\[ u=\frac{r^{17}-1}{r^{25}-1}
+			=\frac{1-r^{17}}{1-r^{25}}. \]
+	\end{sol}
 \end{problem}
 
 \begin{problem}
@@ -885,4 +971,11 @@ To be written.
 		show that $\log(X_n) - n \mu$ is a martingale.
 		(Incidentally, using the law of large numbers could work too.)
 	\end{hint}
+	\begin{sol}
+		Write $X_n=U_1\cdots U_n$, where the $U_j$ are i.i.d. uniform on $[0,2.01]$. The random variable $\log U_j$ is integrable, and
+		\[
+		\EE[\log U_j]=\frac1{2.01}\int_0^{2.01}\log u\,du=\log(2.01)-1<0.
+		\]
+		By the strong law, $n^{-1}\log X_n=n^{-1}\sum_{j=1}^n\log U_j$ converges almost surely to this negative number. (The probability that any $U_j=0$ is zero.) Hence $\log X_n\to-\infty$ and $X_n\to0$ almost surely. The requested probability is $1$.
+	\end{sol}
 \end{problem}

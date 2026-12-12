@@ -1,82 +1,110 @@
-\chapter{Random variables (TO DO)}
+\chapter{Random variables}
 \label{ch:random_variables}
-\todo{write chapter}
-Having properly developed the Lebesgue measure
-and the integral on it,
-we can now proceed to develop random variables.
+Having properly developed probability spaces and Lebesgue integration, we can now develop random variables.
 
 \section{Random variables}
-With all this set-up, random variables are going to be really quick to define.
+A real-valued random variable is a measurable function.
 \begin{definition}
 	A (real) \vocab{random variable} $X$ on a probability space
-	$\Omega = (\Omega, \SA, \mu)$
-	is a measurable function $X \colon \Omega \to \RR$,
-	where $\RR$ is equipped with the Borel $\sigma$-algebra.
+	$\Omega = (\Omega, \SA, \mu)$ is a measurable map
+	$X \colon \Omega \to \RR$, where $\RR$ carries its Borel $\sigma$-algebra.
 \end{definition}
-In particular, addition of random variables, etc.\
-all makes sense, as we can just add.
-Also, we can integrate $X$ over $\Omega$, by previous chapter.
+Its law is the probability measure $\mu_X$ on $\RR$ defined by
+\[ \mu_X(B) = \mu\bigl(X^{-1}(B)\bigr) \]
+for each Borel set $B$. The same law can arise from random variables on different probability spaces; for distributional questions, $\mu_X$ is the relevant object.
 
-\begin{definition}
-	[First properties of random variables]
-	Given a random variable $X$,
-	the \vocab{expected value} of $X$ is defined by
-	the Lebesgue integral
-	\[ \EE[X] = \int_{\Omega} X(\omega) \; d\mu. \]
-	Confusingly, the letter $\mu$ is often used for expected values.
+\begin{definition}[Expectation and moments]
+	If $\EE[|X|] < \infty$, the \vocab{expected value} of $X$ is
+	\[ \EE[X] = \int_\Omega X(\omega)\,d\mu(\omega). \]
+	For a nonnegative random variable, this integral is defined as an extended nonnegative value and may be infinite. For a signed random variable with both $\EE[X^+]$ and $\EE[X^-]$ infinite, the expectation is undefined.
 
-	The \vocab{$k$th moment} of $X$ is defined as $\EE[X^k]$,
-	for each positive integer $k \ge 1$.
-	The \vocab{variance} of $X$ is then defined as
-	\[ \Var(X) = \EE\left[ (X-\EE[X])^2 \right]. \]
+	If $X^k$ is integrable, its $k$th moment is $\EE[X^k]$. If $\EE[X^2]<\infty$, the \vocab{variance} is
+	\[ \Var(X) = \EE\bigl[(X-\EE[X])^2\bigr]
+		= \EE[X^2]-(\EE[X])^2. \]
 \end{definition}
-\begin{ques}
-	Show that $\mathbf{1}_A$ is a random variable
-	(just check that it is Borel measurable),
-	and its expected value is $\mu(A)$.
-\end{ques}
+In particular, the indicator $\mathbf 1_A$ is a random variable for every measurable event $A$, and $\EE[\mathbf 1_A]=\mu(A)$.
 
-An important property of expected value you probably already know:
-\begin{theorem}
-	[Linearity of expectation]
-	If $X$ and $Y$ are random variables on $\Omega$ then
+\begin{theorem}[Linearity of expectation]
+	If $X$ and $Y$ are integrable random variables on $\Omega$, then $X+Y$ is integrable and
 	\[ \EE[X+Y] = \EE[X] + \EE[Y]. \]
 \end{theorem}
 \begin{proof}
-	$\EE[X+Y] = \int_\Omega X(\omega) + Y(\omega) \; d\mu
-	= \int_\Omega X(\omega) \; d\mu + \int_\Omega Y(\omega) \; d\mu
-	= \EE[X] + \EE[Y]$.
+	This is linearity of the Lebesgue integral:
+	$\EE[X+Y]=\int_\Omega(X+Y)\,d\mu
+	=\int_\Omega X\,d\mu+\int_\Omega Y\,d\mu$.
 \end{proof}
-Note that $X$ and $Y$ do not have to be ``independent'' here:
-a notion we will define shortly.
+Independence is not needed for linearity. The integrability assumption matters: without it, one or more terms may be undefined.
+
+\begin{theorem}[Law of the unconscious statistician]
+	If $g \colon \RR \to \RR$ is Borel measurable and $g(X)$ is integrable, then
+	\[ \EE[g(X)] = \int_\RR g(x)\,d\mu_X(x). \]
+\end{theorem}
+This is just integration with respect to the law of $X$. If $X$ has density $f$, the right side is $\int_\RR g(x)f(x)\,dx$; if $X$ takes values $x_j$ with probabilities $p_j$, it is $\sum_j g(x_j)p_j$.
 
 \section{Distribution functions}
+The \vocab{cumulative distribution function} (CDF) of $X$ is
+\[ F_X(x) = \mu(X\le x) = \mu_X((-\infty,x]). \]
+It is nondecreasing and right-continuous, with limits $0$ and $1$ at $-\infty$ and $+\infty$, respectively. Its jump at $x$ is
+\[ F_X(x)-\lim_{y\uparrow x}F_X(y)=\mu(X=x). \]
+A positive jump is an atom. A probability distribution need not have a density; it may be discrete, continuous, or a mixture of the two.
 
 \section{Examples of random variables}
+A Bernoulli random variable with parameter $p$ takes the value $1$ with probability $p$ and $0$ with probability $1-p$. Its expectation is $p$ and its variance is $p(1-p)$. The sum of $n$ independent Bernoulli variables with the same parameter has the binomial distribution:
+\[ \Pr\!\left[\sum_{j=1}^n X_j=k\right] = \binom nk p^k(1-p)^{n-k}. \]
+An exponential random variable with rate $\lambda>0$ has density $\lambda e^{-\lambda x}$ for $x\ge0$ and mean $1/\lambda$. A standard normal random variable has density
+\[ \frac1{\sqrt{2\pi}}e^{-x^2/2}. \]
+These examples have different laws, even though each can be realized on many different probability spaces.
 
 \section{Characteristic functions}
+The \vocab{characteristic function} of $X$ is
+\[ \varphi_X(t) = \EE[e^{itX}],\qquad t\in\RR. \]
+It always exists because $|e^{itX}|=1$, and it determines the law of $X$ uniquely. If $\EE[|X|]<\infty$, differentiation at zero gives $\varphi_X'(0)=i\EE[X]$. Characteristic functions are useful for sums: if $X$ and $Y$ are independent, then
+\[ \varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t). \]
 
 \section{Independent random variables}
+Random variables $X_1,\dots,X_n$ are \vocab{independent} if for all Borel sets $B_1,\dots,B_n$,
+\[ \mu(X_1\in B_1,\dots,X_n\in B_n)
+	= \prod_{j=1}^n\mu(X_j\in B_j). \]
+This says the joint law factors into the product of the individual laws. Pairwise independence does not in general imply mutual independence.
+
+For independent integrable $X,Y$, one has $\EE[XY]=\EE[X]\EE[Y]$. If they are also square-integrable, their covariance is zero, so
+\[ \Var(X+Y)=\Var(X)+\Var(Y). \]
+For arbitrary square-integrable $X,Y$, the same calculation gives
+\[ \Var(X+Y)=\Var(X)+\Var(Y)+2\operatorname{Cov}(X,Y), \]
+where $\operatorname{Cov}(X,Y)=\EE[(X-\EE[X])(Y-\EE[Y])]$. Zero covariance alone does not imply independence.
 
 \section{\problemhead}
 \begin{problem}
 	[Equidistribution]
 	Let $X_1$, $X_2$, \dots\ be i.i.d.\ uniform random variables on $[0,1]$.
-	Show that almost surely the $X_i$ are equidistributed,
-	meaning that
-	\[ \lim_{N \to \infty} \frac{ \# \{1 \le i \le N \mid a \le X_i(\omega) \le b \}}{N}
-		= b-a \qquad \forall 0 \le a < b \le 1 \]
+	Show that almost surely the $X_i$ are equidistributed, meaning that
+	\[ \lim_{N \to \infty}
+		\frac{\#\{1 \le i \le N \mid a \le X_i(\omega) \le b\}}{N}
+		= b-a \qquad \forall\, 0 \le a < b \le 1 \]
 	holds for almost all choices of $\omega$.
+
+	\begin{sol}
+		For each interval $[r,s]$ with rational endpoints, the indicators
+		$\mathbf 1_{[r,s]}(X_i)$ are i.i.d.\ with mean $s-r$; the endpoints have probability zero. The strong law gives the desired frequency limit for this interval almost surely. There are only countably many rational intervals, so all these limits hold on one event of probability one.
+
+		Now fix arbitrary $0\le a<b\le1$. Rational intervals contained in $[a,b]$ and containing $[a,b]$ give lower and upper bounds for the empirical frequency. Choose their endpoints arbitrarily close to $a$ and $b$; their lengths approach $b-a$. The squeeze theorem gives the claimed limit simultaneously for every interval.
+	\end{sol}
 \end{problem}
 
 \begin{problem}
 	[Side length of triangle independent from median]
-	Let $X_1$, $Y_1$, $X_2$, $Y_2$, $X_3$, $Y_3$
-	be six independent standard Gaussians.
-	Define triangle $ABC$ in the Cartesian plane
-	by $A = (X_1,Y_1)$, $B = (X_2,Y_2)$, $C = (X_3,Y_3)$.
-	Prove that the length of side $BC$
-	is independent from the length of the $A$-median.
-\end{problem}
+	Let $X_1$, $Y_1$, $X_2$, $Y_2$, $X_3$, $Y_3$ be six independent standard Gaussians.
+	Define triangle $ABC$ in the Cartesian plane by
+	$A=(X_1,Y_1)$, $B=(X_2,Y_2)$, $C=(X_3,Y_3)$.
+	Prove that the length of side $BC$ is independent from the length of the $A$-median.
 
-% 18.175 has some other good pset problems that could go here
+	\begin{sol}
+		Regard $A,B,C$ as independent standard Gaussian vectors in $\RR^2$, and define
+		\[ U=B-C,\qquad V=A-\frac{B+C}{2}. \]
+		The side length is $|U|$, while the median length is $|V|$. The pair $(U,V)$ is jointly Gaussian. Its cross-covariance is
+		\[ \operatorname{Cov}(U,V)
+			=\operatorname{Cov}\left(B-C,A-\frac{B+C}{2}\right)
+			=-\frac12 I_2+\frac12 I_2=0. \]
+		Jointly Gaussian vectors with zero cross-covariance are independent. Hence $U$ and $V$ are independent, and so are their lengths.
+	\end{sol}
+\end{problem}

@@ -1,6 +1,5 @@
-\chapter{Large number laws (TO DO)}
+\chapter{Large number laws}
 \label{ch:large_number_laws}
-\todo{write chapter}
 \section{Notions of convergence}
 \subsection{Almost sure convergence}
 \begin{definition}
@@ -16,7 +15,7 @@ In fact, it is almost better for me to give a \emph{non-example}.
 \begin{example}
 	[Non-example of almost sure convergence]
 	Imagine an immortal skeleton archer is practicing shots,
-	and on the $n$th shot, he scores a bulls-eye with probability
+	and on the $n$th shot, independently of the other shots, he scores a bulls-eye with probability
 	$1 - \frac 1n$
 	(which tends to $1$ because the archer improves over time).
 	Let $X_n \in \{0, 1, \dots, 10\}$ be the score of the $n$th shot.
@@ -59,15 +58,30 @@ eventually drops below $\delta$.
 \end{remark}
 
 \subsection{Convergence in law}
+We say $X_n$ \vocab{converges in law} (or in distribution) to $X$ if
+\[ F_{X_n}(x) \longrightarrow F_X(x) \]
+at every continuity point $x$ of $F_X$. Equivalently, expectations converge for every bounded continuous test function. Almost-sure convergence implies convergence in probability, which implies convergence in law; the converses generally fail. If the proposed limit is constant, convergence in law to it does imply convergence in probability.
 
 \section{Weak law of large numbers}
-
-As the name implies, this is a direct corollary of the strong law of large numbers.
-Nevertheless, the proof of this law is simpler, and some applications only require the weak law.
-
-\todo{write}
+Let $X_1,X_2,\dots$ be i.i.d.\ with mean $\mu$ and finite variance $\sigma^2$, and write $\overline X_n=(X_1+\cdots+X_n)/n$. Independence gives
+\[ \EE[\overline X_n]=\mu,\qquad \Var(\overline X_n)=\frac{\sigma^2}{n}. \]
+Chebyshev's inequality therefore yields, for every $\eps>0$,
+\[ \Pr\bigl(|\overline X_n-\mu|\ge\eps\bigr)
+	\le \frac{\sigma^2}{n\eps^2}\longrightarrow0. \]
+Thus $\overline X_n$ converges in probability to $\mu$. Finite variance is a convenient sufficient assumption; the weak law for i.i.d.\ variables only needs a finite first absolute moment.
 
 \subsection{Application: Weierstrass approximation}
+Let $f \colon [0,1] \to \RR$ be continuous. Its Bernstein polynomial of degree $n$ is
+\[ B_n f(x) = \sum_{k=0}^n f(k/n)\binom nk x^k(1-x)^{n-k}. \]
+If $S_n$ is binomial with parameters $n$ and $x$, then $B_n f(x)=\EE[f(S_n/n)]$. The random variable $S_n/n$ has mean $x$ and variance $x(1-x)/n \le 1/(4n)$.
+
+Set $M=\sup_{[0,1]}|f|$. Given $\eps>0$, uniform continuity gives $\delta>0$ such that $|f(u)-f(v)|<\eps/2$ whenever $|u-v|<\delta$. Splitting the expectation according to this event and using Chebyshev gives, uniformly in $x$,
+\begin{align*}
+	|B_n f(x)-f(x)|
+	&\le \frac{\eps}{2} + 2M\Pr\bigl(|S_n/n-x|\ge\delta\bigr) \\
+	&\le \frac{\eps}{2} + \frac{M}{2n\delta^2}.
+\end{align*}
+For sufficiently large $n$, the last term is less than $\eps/2$, so $B_n f\to f$ uniformly. Each $B_n f$ is a polynomial; hence polynomials are dense in the continuous functions on $[0,1]$. A linear change of variables gives the same conclusion on any compact interval. This is the Weierstrass approximation theorem.
 
 \section{Strong law of large numbers}
 
@@ -121,16 +135,14 @@ every world, the sequence $X_i$ eventually reaches $0$.
 \subsection{Statement}
 
 \begin{theorem}[Strong law of large numbers]
-Let $X_1$, $X_2$, \dots\ be i.i.d. random variables with mean $0$.
+Let $X_1$, $X_2$, \dots\ be i.i.d. random variables with $\EE[|X_1|]<\infty$ and mean $0$.
 Define the partial mean
 \[ M_n = \frac{X_1+\dots+X_n}{n}. \]
 Then, in almost every world, $M_n \to 0$.
 \end{theorem}
 In other words, $M_n$ converges almost surely to $0$.
 
-The requirement that the mean is $0$ is only to simplify the proof,
-as long as the mean exists, we can subtract the mean from the random variables and apply the
-theorem.
+The requirement that the mean is $0$ is only to simplify the proof. If $\EE[|X_1|]<\infty$ with mean $\mu$, apply the theorem to $X_i-\mu$ to obtain $M_n\to\mu$ almost surely.
 
 \begin{example}[The hypothesis {$\EE[X_i]=0$} is important]
 	Consider an example where $M_n \to 0$ does not hold ---
@@ -322,47 +334,42 @@ Finally, here is the relation with the original goal:
 
 \subsection{The general proof}
 
-The basic idea is to truncate the value of each $X_i$ so that each of them has finite variance.
+We now prove the strong law under the stated finite first-moment assumption. Center the variables so that $\EE[X_1]=0$, and truncate them at level $n$:
+\[ Y_n = X_n \mathbf 1_{\{|X_n|\le n\}}. \]
+First,
+\[ \sum_{n=1}^{\infty}\Pr(|X_n|>n)
+=\sum_{n=1}^{\infty}\Pr(|X_1|>n)<\infty, \]
+because $\EE[|X_1|]<\infty$. The first Borel--Cantelli lemma shows that $X_n=Y_n$ for all but finitely many $n$, almost surely.
 
-\todo{write}
+The $Y_n$ are independent. Moreover,
+\[ \sum_{n=1}^{\infty}\frac{\Var(Y_n)}{n^2}
+\le \EE\!\left[ X_1^2
+	\sum_{n\ge \max(1,\lceil |X_1|\rceil)}\frac1{n^2}\right]<\infty. \]
+Indeed, the inner tail is bounded by a constant times $1/\max(1,|X_1|)$, so the integrand is bounded by a constant multiple of $|X_1|$. Kolmogorov's convergence criterion now implies that
+\[ \sum_{n=1}^{\infty}\frac{Y_n-\EE[Y_n]}{n} \]
+converges almost surely. Kronecker's lemma gives
+\[ \frac1n\sum_{j=1}^n(Y_j-\EE[Y_j])\longrightarrow0 \quad\text{almost surely}. \]
+Each $Y_n$ has the same law as $X_1\mathbf 1_{\{|X_1|\le n\}}$. These truncations converge to $X_1$ and are dominated by $|X_1|$, so dominated convergence gives $\EE[Y_n]\to\EE[X_1]=0$; hence their Cesaro averages tend to zero. Therefore $n^{-1}\sum_{j=1}^nY_j\to0$ almost surely. Replacing $Y_j$ by $X_j$ changes only finitely many terms on almost every sample path, so the same limit holds for the original averages.
 
 \section{\problemhead}
 \begin{problem}
-	[Quantifier hell]
-	\onechili
-	In the definition of convergence in probability
-	suppose we allowed $\delta = 0$
-	(rather than $\delta > 0$).
-	Show that the modified definition is
-	equivalent to almost sure convergence.
+	[Zero error probability is stronger than almost-sure convergence]
+	In the definition of convergence in probability, suppose we allow $\delta=0$.
+	Show that the modified condition implies almost-sure convergence. Is the converse true?
 	\begin{hint}
-		This is actually trickier than it appears,
-		you cannot just push quantifiers (contrary to the name),
-		but have to focus on $\eps = 1/m$ for $m = 1, 2, \dots$.
-
-		The problem is saying for each $\eps > 0$,
-		if $n > N_\eps$, we have
-		$\mu(\omega : |X(\omega)-X_n(\omega)| \le \eps) = 1$.
-		For each $m$ there are some measure zero ``bad worlds'';
-		take the union.
+		For the implication, use $\eps=1/m$ and take a countable union of null sets.
+		For the converse, try disjoint events whose probabilities tend to zero.
 	\end{hint}
 	\begin{sol}
-		For each positive integer $m$,
-		consider what happens when $\eps = 1/m$.
-		Then, by hypothesis, there is a threshold $N_m$
-		such that the \emph{anomaly set}
-		\[ A_m \defeq \left\{ \omega :
-			|X(\omega)-X_n(\omega)| \ge \frac 1m
-			\text{ for some } n > N_m \right\} \]
-		has measure $\mu(A_m) = 0$.
-		Hence, the countable union $A = \bigcup_{m \ge 1} A_m$ has measure zero too.
+		For each positive integer $m$, the modified condition gives $N_m$ such that
+		\[ \mu\bigl(|X_n-X|<1/m\bigr)=1 \qquad(n\ge N_m). \]
+		Thus $A_m=\bigcup_{n\ge N_m}\{|X_n-X|\ge1/m\}$ is null. The countable union of the $A_m$ is null, and outside it $X_n\to X$. So the modified condition implies almost-sure convergence.
 
-		So the complement of $A$ has measure $1$.
-		For any world $\omega \notin A$,
-		we then have
-		\[ \lim_n \left\lvert X(\omega) - X_n(\omega) \right\rvert = 0 \]
-		because when $n > N_m$ that absolute value
-		is always at most $1/m$ (as $\omega \notin A_m$).
+		The converse fails. On $\Omega=(0,1]$ with Lebesgue measure, let
+		\[ A_n=(2^{-n},2^{-(n-1)}],\qquad X_n=\mathbf 1_{A_n},\qquad X=0. \]
+		The events $A_n$ are disjoint, so $X_n(\omega)\to0$ for every $\omega$. But
+		\[ \Pr(|X_n-X|<1/2)=1-2^{-n}<1 \]
+		for every $n$. Thus almost-sure convergence does not require the error probability to be exactly zero at each sufficiently large index.
 	\end{sol}
 \end{problem}
 
