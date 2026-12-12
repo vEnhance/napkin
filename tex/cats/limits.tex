@@ -1,4 +1,4 @@
-\chapter{Limits in categories (TO DO)}
+\chapter{Limits in categories}
 \label{ch:category_limits}
 We saw near the start of our category theory chapter
 the nice construction of products by drawing
@@ -7,7 +7,7 @@ It turns out that this concept can be generalized immensely,
 and I want to give you a taste of that here.
 
 To run this chapter, we follow the approach of \cite{ref:msci}.
-\todo{write introduction}
+Products and equalizers are useful special cases of a broader construction: limits. This chapter develops that language and then focuses on pullbacks, which describe such familiar operations as taking inverse images and fiber products.
 
 \section{Equalizers}
 \prototype{The equalizer of $f,g \colon X \to Y$ is the set of points with $f(x) = g(x)$.}
@@ -80,25 +80,45 @@ if there is a distinguished
 ``trivial map'', like the trivial homomorphism in $\catname{Grp}$.
 We'll flesh this idea out in the chapter on abelian categories.
 
-\section{Pullback squares (TO DO)}
-\todo{write me}
-Great example: differentiable functions on $(-3,1)$ and $(-1,3)$
+\section{Pullback squares}
+Given maps $f \colon X \to Z$ and $g \colon Y \to Z$, a \vocab{pullback} consists of an object $P$ and maps $p_X \colon P \to X$ and $p_Y \colon P \to Y$ for which $f \circ p_X = g \circ p_Y$, with the following universal property: for every object $W$ and maps $a \colon W \to X$, $b \colon W \to Y$ such that $f \circ a = g \circ b$, there is a unique map $h \colon W \to P$ satisfying $p_X \circ h = a$ and $p_Y \circ h = b$.
+
+\begin{center}
+\begin{tikzcd}
+	P \ar[r, "p_Y"] \ar[d, "p_X"'] & Y \ar[d, "g"] \\
+	X \ar[r, "f"'] & Z
+\end{tikzcd}
+\end{center}
+Thus the square commutes, and every other commutative square with the same bottom and right sides factors uniquely through it.
 
 \begin{example}
-	\label{ex:diff_pullback}
+	[Pullbacks of sets]
+	In $\catname{Set}$, the pullback is
+	\[ X \times_Z Y \defeq \{(x,y) \in X \times Y \mid f(x) = g(y)\}, \]
+	with the coordinate projections. If $a \colon W \to X$ and $b \colon W \to Y$ satisfy $f \circ a = g \circ b$, the only possible map to the pullback is $h(w)=(a(w),b(w))$. The assumed equality says exactly that this pair belongs to $X \times_Z Y$, so $h$ exists and is unique.
+
+	If $S \injto Z$ is the inclusion of a subset, pulling back $f \colon X \to Z$ along this inclusion gives the inverse image $f^{-1}(S)$ with its inclusion in $X$. Pulling two maps back over a one-point set gives their ordinary product. The equalizer of $f,g \colon X \rightrightarrows Y$ is the pullback of the diagonal $Y \to Y \times Y$ along $(f,g) \colon X \to Y \times Y$.
 \end{example}
 
-\section{Limits}
-We've defined cones over discrete sets of $X_i$ (to get products)
-and over pairs of arrows (to get forks).
-It turns out you can also define a cone over any general \vocab{diagram} of objects and arrows;
-we specify a projection from $A$ to each object and
-require that the projections from $A$ commute with the arrows in the diagram.
+\begin{example}
+	[Pullbacks in familiar categories]
+	In $\catname{Top}$, give the set-theoretic pullback the subspace topology inherited from $X \times Y$. The projections are continuous, and a pair of continuous maps $a,b$ with $f \circ a=g \circ b$ induces the continuous map $w \mapsto (a(w),b(w))$, so the universal property holds.
 
-If you then demand the cone be universal,
-you have the extremely general definition of a \vocab{limit}.
-As always, these are unique up to unique isomorphism.
-We can also define the dual notion of a \vocab{colimit} in the same way.
+	In $\catname{Grp}$, the pullback is the subgroup
+	\[ \{(x,y) \in X \times Y \mid f(x)=g(y)\}, \]
+	with componentwise multiplication. The same forced map verifies the universal property.
+
+	For a concrete topological example, the identity inclusions $(-3,1) \to \RR$ and $(-1,3) \to \RR$ are smooth maps. Their pullback in $\catname{Top}$ is the intersection $(-1,1)$, with its two inclusion maps.
+\end{example}
+
+Products and equalizers also construct pullbacks: take the equalizer of $f \circ \pi_X$ and $g \circ \pi_Y$ as maps from $X \times Y$ to $Z$. Its elements are exactly the pairs for which $f(x)=g(y)$, and the equalizer's universal property gives the pullback property. More generally, a category with a terminal object, binary products, and equalizers has all finite limits: start with the product of the finitely many objects in a diagram and impose the finitely many compatibility equations by equalizers.
+
+\section{Limits}
+Let $\catname I$ be a small category, $\catname C$ a category, and $D \colon \catname I \to \catname C$ a diagram. A \vocab{cone} from an object $A$ to $D$ is a family of maps $\lambda_i \colon A \to D(i)$, one for each object $i$ of $\catname I$, such that for every arrow $u \colon i \to j$,
+\[ D(u) \circ \lambda_i = \lambda_j. \]
+A \vocab{limit} of $D$ is a cone $(L,(\pi_i))$ through which every other cone factors uniquely: for each cone $(A,(\lambda_i))$, there is a unique map $q \colon A \to L$ with $\pi_i \circ q = \lambda_i$ for every $i$.
+
+A limit, when it exists, is unique up to a unique isomorphism that preserves all the cone maps. Familiar cases include products (diagrams with no non-identity arrows), equalizers (parallel arrows), and pullbacks (a cospan). A category need not have limits of every shape. The dual construction is called a \vocab{colimit}.
 
 \section{\problemhead}
 \begin{sproblem}[Equalizers are monic]
