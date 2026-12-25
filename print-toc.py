@@ -51,9 +51,7 @@ def get_qpdf_invocation(
 
 if opts.links:
     filename = get_filename(last_part_number, last_part_title)
-    print(
-        f"-. [{last_part_title}](https://napkin.evanchen.cc/Parts/{filename})\n"
-    )
+    print(f"-. [{last_part_title}](https://napkin.evanchen.cc/Parts/{filename})\n")
 
 
 has_started = False
