@@ -150,7 +150,7 @@
 \usepackage{keytheorems}
 
 \tcbset{
-	theorem box/.style={
+	bluebox/.style={
 		enhanced,
 		arc=9pt,
 		outer arc=10pt,
@@ -162,7 +162,7 @@
 		left=10pt,
 		right=10pt
 	},
-	remark box/.style={
+	greenbox/.style={
 		boxrule=0pt,
 		frame hidden,
 		sharp corners,
@@ -175,7 +175,7 @@
 		left=10pt,
 		right=10pt
 	},
-	example box/.style={
+	redbox/.style={
 		enhanced,
 		sharp corners,
 		arc=9pt,
@@ -192,7 +192,7 @@
 		left=10pt,
 		right=10pt
 	},
-	ques box/.style={
+	blackbox/.style={
 		boxrule=0pt,
 		frame hidden,
 		enhanced,
@@ -207,48 +207,48 @@
 	}
 }
 
-\declarekeytheoremstyle{thmtheorem}{
+\declarekeytheoremstyle{thmbluebox}{
 	headfont=\sffamily\bfseries\color{MidnightBlue},
 	bodyfont=\normalfont,
 	headpunct={\\[3pt]},
 	postheadspace={0pt},
-	tcolorbox-no-titlebar={theorem box},
+	tcolorbox-no-titlebar={bluebox},
 }
-\declarekeytheoremstyle{thmexample}{
+\declarekeytheoremstyle{thmredbox}{
 	headfont=\bfseries\color{RawSienna},
 	bodyfont=\normalfont,
 	headpunct={\\[3pt]},
 	postheadspace={0pt},
-	tcolorbox-no-titlebar={example box},
+	tcolorbox-no-titlebar={redbox},
 }
-\declarekeytheoremstyle{thmremark}{
+\declarekeytheoremstyle{thmgreenbox}{
 	headfont=\bfseries\sffamily\color{ForestGreen!70!black},
 	bodyfont=\normalfont,
 	headpunct={ ---},
-	tcolorbox-no-titlebar={remark box},
+	tcolorbox-no-titlebar={greenbox},
 }
-\declarekeytheoremstyle{thmremark*}{
+\declarekeytheoremstyle{thmgreenbox*}{
 	headfont=\bfseries\sffamily\color{ForestGreen!70!black},
 	bodyfont=\normalfont,
 	headpunct={},
-	tcolorbox-no-titlebar={remark box},
+	tcolorbox-no-titlebar={greenbox},
 }
-\declarekeytheoremstyle{thmques}{
+\declarekeytheoremstyle{thmblackbox}{
 	headfont=\bfseries,
 	bodyfont=\normalfont\small,
-	tcolorbox-no-titlebar={ques box},
+	tcolorbox-no-titlebar={blackbox},
 }
 
-\newkeytheorem{theorem}[style=thmtheorem,name=Theorem,numberwithin=section]
-\newkeytheorem{lemma}[style=thmtheorem,name=Lemma,sibling=theorem]
-\newkeytheorem{proposition}[style=thmtheorem,name=Proposition,sibling=theorem]
-\newkeytheorem{corollary}[style=thmtheorem,name=Corollary,sibling=theorem]
-\newkeytheorem{example}[style=thmexample,name=Example,sibling=theorem]
-\newkeytheorem{ques}[style=thmques,name=Question,sibling=theorem]
-\newkeytheorem{exercise}[style=thmques,name=Exercise,sibling=theorem]
-\newkeytheorem{remark}[style=thmremark,name=Remark,sibling=theorem]
-\newkeytheorem{remark*}[style=thmremark*,name=Remark,sibling=theorem]
-\newkeytheorem{step}[style=thmremark,name=Step] % only used in Lebesgue int
+\newkeytheorem{theorem}[style=thmbluebox,name=Theorem,numberwithin=section]
+\newkeytheorem{lemma}[style=thmbluebox,name=Lemma,sibling=theorem]
+\newkeytheorem{proposition}[style=thmbluebox,name=Proposition,sibling=theorem]
+\newkeytheorem{corollary}[style=thmbluebox,name=Corollary,sibling=theorem]
+\newkeytheorem{example}[style=thmredbox,name=Example,sibling=theorem]
+\newkeytheorem{ques}[style=thmblackbox,name=Question,sibling=theorem]
+\newkeytheorem{exercise}[style=thmblackbox,name=Exercise,sibling=theorem]
+\newkeytheorem{remark}[style=thmgreenbox,name=Remark,sibling=theorem]
+\newkeytheorem{remark*}[style=thmgreenbox*,name=Remark,sibling=theorem]
+\newkeytheorem{step}[style=thmgreenbox,name=Step] % only used in Lebesgue int
 
 \newkeytheorem{claim}[style=definition,name=Claim,sibling=theorem]
 \newkeytheorem{definition}[style=definition,name=Definition,sibling=theorem]
