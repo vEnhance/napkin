@@ -85,8 +85,14 @@ ul.itemize1 {
 
 table.equation-star { table-layout: fixed; }
 
+dl.enumerate { grid-template-columns: min-content minmax(0, 1fr); }
+.answer { margin: 1.2em 0; }
+
+.sidebar { display: none; }
 @media screen and (min-width: 76rem) {
-  :is(.sectionTOCS, .likesectionTOCS) {
+  .crosslinks, .sectionTOCS, .likesectionTOCS { display: none; }
+  .sidebar {
+    display: block;
     position: fixed;
     top: 0;
     bottom: 0;
@@ -98,7 +104,8 @@ table.equation-star { table-layout: fixed; }
     font-size: 0.85rem;
     line-height: 1.35;
   }
-  :is(.sectionTOCS, .likesectionTOCS) br { display: none; }
-  :is(.sectionTOCS, .likesectionTOCS) span { display: block; margin: 0 0 0.5em 1.5em; text-indent: -1.5em; }
-  :is(.sectionTOCS, .likesectionTOCS) .subsectionToc { margin-left: 3em; }
+  .sidebar br { display: none; }
+  .sidebar span { display: block; margin: 0 0 0.5em 1.5em; text-indent: -1.5em; }
+  .sidebar .subsectionToc { margin-left: 3em; }
+  .sidebar hr { margin: 1em 0; }
 }

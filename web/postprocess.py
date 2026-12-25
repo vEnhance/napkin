@@ -256,29 +256,46 @@ def add_navigation(pages: dict[Path, str]) -> dict[Path, str]:
     following = dict(pairwise(order))
     preceding = {after: before for before, after in pairwise(order)}
 
-    def navigation(name: str, html: str) -> str:
+    def navigation(name: str, html: str) -> list[str]:
         up = re.search(r'href="(Napkin\w*\.html)[^"]*">Up<', html)
         targets = {
             "Next": following.get(name),
             "Previous": preceding.get(name),
             "Up": up and up[1],
         }
-        links = ", ".join(
+        return [
             f'{label}: <a href="{target}">{titles[target]}</a>'
             for label, target in targets.items()
             if target
-        )
-        if name != "Napkinli1.html":
-            links += ' [<a href="Napkinli1.html">Contents</a>]'
-        return f'<div class="crosslinks">{links}</div>'
+        ]
 
-    def replace(name: str, html: str) -> str:
-        bar = navigation(name, html)
+    def add(name: str, html: str) -> str:
+        if '<div class="crosslinks">' not in html:
+            return html
+        links = navigation(name, html)
+        contents = '<a href="Napkinli1.html">Contents</a>'
+        on_contents = name == "Napkinli1.html"
+        bar = ", ".join(links) + ("" if on_contents else f" [{contents}]")
+        html = re.sub(
+            r'<div class="crosslinks">.*?</div>',
+            lambda _: f'<div class="crosslinks">{bar}</div>',
+            html,
+            flags=re.DOTALL,
+        )
+        entries = links if on_contents else [*links, contents]
+        sidebar = "".join(f"<span>{entry}</span>" for entry in entries)
+        toc = re.search(
+            r'<div class="(?:like)?sectionTOCS">(.*?)</div>', html, re.DOTALL
+        )
+        if toc and toc[1].strip():
+            sidebar += "<hr />" + re.sub(r' id="[^"]*"', "", toc[1])
         return re.sub(
-            r'<div class="crosslinks">.*?</div>', lambda _: bar, html, flags=re.DOTALL
+            r"<body[^>]*>",
+            lambda body: f'{body[0]}\n<nav class="sidebar">{sidebar}</nav>',
+            html,
         )
 
-    return {page: replace(page.name, html) for page, html in pages.items()}
+    return {page: add(page.name, html) for page, html in pages.items()}
 
 
 def slugify(html: str) -> str:
