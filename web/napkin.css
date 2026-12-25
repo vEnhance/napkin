@@ -82,3 +82,23 @@ ul.itemize1 {
   padding-left: 1.5em;
 }
 .crosslinks { font-size: 0.85em; }
+
+table.equation-star { table-layout: fixed; }
+
+@media screen and (min-width: 76rem) {
+  :is(.sectionTOCS, .likesectionTOCS) {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(50% + 24rem);
+    width: min(18rem, 50vw - 26rem);
+    box-sizing: border-box;
+    padding: 1rem 0;
+    overflow-y: auto;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+  :is(.sectionTOCS, .likesectionTOCS) br { display: none; }
+  :is(.sectionTOCS, .likesectionTOCS) span { display: block; margin: 0 0 0.5em 1.5em; text-indent: -1.5em; }
+  :is(.sectionTOCS, .likesectionTOCS) .subsectionToc { margin-left: 3em; }
+}

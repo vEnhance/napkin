@@ -7,6 +7,7 @@ import sys
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
+from itertools import pairwise
 from pathlib import Path
 
 BODY_FONT_PT = 10.95
@@ -138,8 +139,44 @@ def restyle(match: re.Match) -> str:
     )
 
 
+COMMENT_OR_TOKEN = re.compile(r"<!--.*?-->|&[#\w]+;|\d+|[^\s\u2061]", re.DOTALL)
+
+
+def wrap_token(match: re.Match) -> str:
+    token = match[0]
+    if token.startswith("<!--"):
+        return token
+    char = unescape(token)
+    name = "mn" if char.isdigit() else "mi" if char.isalpha() else "mo"
+    return f"<{name}>{token}</{name}>"
+
+
+def unnest_tokens(math: str) -> str:
+    """Browsers parse elements inside mi, mn and mo as HTML, so use mrow there."""
+    pieces = re.split(r"(</?m\w+[^>]*>)", math)
+    stack = []
+    parents = {0: None}
+    for i in range(1, len(pieces), 2):
+        tag = pieces[i]
+        if tag.startswith("</"):
+            opened = stack.pop()
+            if pieces[opened] == "<mrow>":
+                pieces[i] = "</mrow>"
+            parents[i + 1] = stack[-1] if stack else None
+            continue
+        if stack and re.match(r"<m[ino]\b", pieces[stack[-1]]):
+            pieces[stack[-1]] = "<mrow>"
+        if not tag.endswith("/>"):
+            stack.append(i)
+        parents[i + 1] = stack[-1] if stack else None
+    for i in range(2, len(pieces) - 1, 2):
+        if parents[i] is not None and pieces[parents[i]] == "<mrow>":
+            pieces[i] = COMMENT_OR_TOKEN.sub(wrap_token, pieces[i])
+    return "".join(pieces)
+
+
 def fix_math(match: re.Match) -> str:
-    math = match[0]
+    math = unnest_tokens(match[0])
     math = re.sub(
         r'<mstyle mathvariant="([\w-]+)">(.*?)</mstyle>',
         restyle,
@@ -187,6 +224,61 @@ def fix_links(pages: dict[Path, str]) -> dict[Path, str]:
         page: re.sub(r'href="(Napkin\w*\.html)#([^"]*)"', fix, html)
         for page, html in pages.items()
     }
+
+
+def page_title(name: str, html: str) -> str:
+    title = re.search(r"<title>(.*?)</title>", html, re.DOTALL)[1]
+    return f"Part {title}" if name.startswith("Napkinpa") else title
+
+
+def reading_order(pages: dict[Path, str]) -> list[str]:
+    toc = re.findall(
+        r'<span class="(?:part|chapter|likechapter|appendix)Toc">'
+        r'[^<]*<a href="(Napkin\w+\.html)',
+        pages[Path("Napkinli1.html")],
+    )
+    first_part = toc.index("Napkinpa1.html")
+    order = [
+        *toc[:first_part],
+        "Napkinli1.html",
+        *toc[first_part:],
+        "Napkinli2.html",
+        "Napkinli3.html",
+    ]
+    if unlisted := {page.name for page in pages} - {*order, "Napkin.html"}:
+        sys.exit("Pages missing from contents: " + ", ".join(sorted(unlisted)))
+    return order
+
+
+def add_navigation(pages: dict[Path, str]) -> dict[Path, str]:
+    titles = {page.name: page_title(page.name, html) for page, html in pages.items()}
+    order = reading_order(pages)
+    following = dict(pairwise(order))
+    preceding = {after: before for before, after in pairwise(order)}
+
+    def navigation(name: str, html: str) -> str:
+        up = re.search(r'href="(Napkin\w*\.html)[^"]*">Up<', html)
+        targets = {
+            "Next": following.get(name),
+            "Previous": preceding.get(name),
+            "Up": up and up[1],
+        }
+        links = ", ".join(
+            f'{label}: <a href="{target}">{titles[target]}</a>'
+            for label, target in targets.items()
+            if target
+        )
+        if name != "Napkinli1.html":
+            links += ' [<a href="Napkinli1.html">Contents</a>]'
+        return f'<div class="crosslinks">{links}</div>'
+
+    def replace(name: str, html: str) -> str:
+        bar = navigation(name, html)
+        return re.sub(
+            r'<div class="crosslinks">.*?</div>', lambda _: bar, html, flags=re.DOTALL
+        )
+
+    return {page: replace(page.name, html) for page, html in pages.items()}
 
 
 def slugify(html: str) -> str:
@@ -255,6 +347,7 @@ def main() -> None:
         pages[page] = html
     pages = fix_links(pages)
     names = semantic_names(pages)
+    pages = add_navigation(pages)
     for page, html in pages.items():
         html = re.sub(
             r'href="(Napkin\w*\.html)', lambda m: f'href="{names[m[1]]}', html
