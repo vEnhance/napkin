@@ -235,18 +235,14 @@ def split_cover(pages: dict[Path, str]) -> dict[Path, str]:
         index,
         re.DOTALL,
     )
-    notice = parts and re.search(r"<span[^>]*>© ?</span>.*?</a>", parts[3], re.DOTALL)
-    if not notice:
+    if not parts:
         sys.exit("Napkin.html: title page has an unexpected structure")
     head, title, cover, toc = parts.groups()
-    copyright_line = re.sub(r"<br[^>]*>", " ", notice[0])
     up = '<div class="crosslinks"><a href="Napkin.html">Up</a></div>'
     cover_head = re.sub(r"<title>.*?</title>", "<title>Cover Page</title>", head)
     pages = {
         **pages,
-        Path(
-            "Napkin.html"
-        ): f'{head}{title}<p class="copyright">{copyright_line}.</p>\n{toc}',
+        Path("Napkin.html"): head + title + toc,
         Path(
             "Napkincover.html"
         ): f"{cover_head}\n{up}\n{cover}\n{up}\n</body>\n</html>\n",

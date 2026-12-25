@@ -168,10 +168,6 @@ dl.enumerate {
   box-sizing: border-box;
   max-width: 100%;
 }
-.copyright {
-  text-align: center;
-  font-size: 0.85em;
-}
 .sidebar {
   display: none;
 }
