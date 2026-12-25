@@ -20,7 +20,7 @@ but explanations for why a result "should" be true will supersede formal proofs.
 - [Full PDF textbook (1000 pages)](https://napkin.evanchen.cc/Napkin.pdf)
 - [HTML version (experimental)](https://napkin.evanchen.cc/html/)
 - [Generated files, including per-part PDF](https://napkin.evanchen.cc/files.html)
-- [Listing on evanchen.cc](https://web.evanchen.cc/napkin.html)
+- [Project homepage on evanchen.cc](https://web.evanchen.cc/napkin.html)
 
 ## License and contributing
 
