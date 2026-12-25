@@ -9,7 +9,7 @@ out=$(realpath "${1:-html}")
 build=$(mktemp -d)
 echo "Building in $build"
 
-cp -r 3dfigures asy media tex web/. ./*.sty ./*.bib \
+cp -R 3dfigures asy media tex web/. ./*.sty ./*.bib \
   Napkin.tex Napkin.bbl cover-art.jpg flowchart-only.pdf "$build"
 cd "$build"
 mkdir diagrams
