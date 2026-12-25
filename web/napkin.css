@@ -163,6 +163,15 @@ dl.enumerate {
   margin: 1.2em 0;
 }
 
+.fbox {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.copyright {
+  text-align: center;
+  font-size: 0.85em;
+}
 .sidebar {
   display: none;
 }

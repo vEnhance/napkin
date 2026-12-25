@@ -226,6 +226,42 @@ def fix_links(pages: dict[Path, str]) -> dict[Path, str]:
     }
 
 
+def split_cover(pages: dict[Path, str]) -> dict[Path, str]:
+    """Move everything between the version line and the contents to its own page."""
+    index = pages[Path("Napkin.html")]
+    parts = re.fullmatch(
+        r'(.*?<body[^>]*>)(.*?)(<p class="noindent"><span class="fbox"><img alt="cover-art".*?)'
+        r'(<div class="tableofcontents">.*)',
+        index,
+        re.DOTALL,
+    )
+    notice = parts and re.search(r"<span[^>]*>© ?</span>.*?</a>", parts[3], re.DOTALL)
+    if not notice:
+        sys.exit("Napkin.html: title page has an unexpected structure")
+    head, title, cover, toc = parts.groups()
+    copyright_line = re.sub(r"<br[^>]*>", " ", notice[0])
+    up = '<div class="crosslinks"><a href="Napkin.html">Up</a></div>'
+    cover_head = re.sub(r"<title>.*?</title>", "<title>Cover Page</title>", head)
+    pages = {
+        **pages,
+        Path(
+            "Napkin.html"
+        ): f'{head}{title}<p class="copyright">{copyright_line}.</p>\n{toc}',
+        Path(
+            "Napkincover.html"
+        ): f"{cover_head}\n{up}\n{cover}\n{up}\n</body>\n</html>\n",
+    }
+    entry = (
+        '<div class="tableofcontents">\n  <span class="chapterToc">&#x00A0;'
+        '<a href="Napkincover.html">Cover Page</a></span>\n<br />'
+    )
+    for name in ("Napkin.html", "Napkinli1.html"):
+        pages[Path(name)] = pages[Path(name)].replace(
+            '<div class="tableofcontents">', entry, 1
+        )
+    return pages
+
+
 def page_title(name: str, html: str) -> str:
     title = re.search(r"<title>(.*?)</title>", html, re.DOTALL)[1]
     return f"Part {title}" if name.startswith("Napkinpa") else title
@@ -308,7 +344,7 @@ def slugify(html: str) -> str:
 
 
 def semantic_names(pages: dict[Path, str]) -> dict[str, str]:
-    names = {"Napkin.html": "index.html"}
+    names = {"Napkin.html": "index.html", "Napkincover.html": "coverpage.html"}
     by_number = sorted(pages, key=lambda page: (len(page.name), page.name))
     for page in by_number:
         if page.name in names:
@@ -362,7 +398,7 @@ def main() -> None:
         if leftover := UNSUPPORTED.search(html):
             sys.exit(f"{page}: browsers cannot render {leftover[0]}")
         pages[page] = html
-    pages = fix_links(pages)
+    pages = fix_links(split_cover(pages))
     names = semantic_names(pages)
     pages = add_navigation(pages)
     for page, html in pages.items():
@@ -370,7 +406,7 @@ def main() -> None:
             r'href="(Napkin\w*\.html)', lambda m: f'href="{names[m[1]]}', html
         )
         Path(names[page.name]).write_text(html)
-        page.unlink()
+        page.unlink(missing_ok=True)
     if missing:
         sys.exit("Missing figures: " + ", ".join(sorted(missing)))
 
