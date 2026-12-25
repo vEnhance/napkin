@@ -16,7 +16,9 @@ mkdir diagrams
 
 grep -hE '^\\(re)?newcommand.*[_^]' tex/macros.tex tex/preamble.tex |
   grep -v nattfm | sed -E 's/^\\(re)?newcommand/\\renewcommand/' >script-macros.tex
-make4ht -c napkin.cfg -f html5 Napkin.tex
+# TeX4ht fails if the Xy-pic DVI drivers are already loaded.
+sed -i -E '/^\\xyoption\{(ps|dvips)\}/d' tex/Qcircuit.tex
+make4ht -c napkin.cfg -f html5-common_domfilters Napkin.tex
 cat napkin.css >>Napkin.css
 python3 postprocess.py
 

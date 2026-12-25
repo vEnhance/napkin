@@ -58,6 +58,12 @@ h1, h2, h3, h4, h5 { font-family: "Latin Modern Sans", "Helvetica Neue", Arial, 
 
 .vocab { color: blue; }
 .prototype { color: red; }
+.box {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border: 1px solid #404040;
+  border-radius: 4px;
+}
 .qed { float: right; }
 .todo { background: orange; font-size: 0.8em; padding: 0 0.4em; border-radius: 4px; }
 .chili {
@@ -71,5 +77,8 @@ h1, h2, h3, h4, h5 { font-family: "Latin Modern Sans", "Helvetica Neue", Arial, 
 .chili-3 { width: 4.5em; margin-left: -5em; }
 @media (max-width: 56rem) {
   .chili { float: none; display: inline-block; margin: 0; }
+}
+ul.itemize1 {
+  padding-left: 1.5em;
 }
 .crosslinks { font-size: 0.85em; }

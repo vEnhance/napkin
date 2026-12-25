@@ -19,7 +19,7 @@ but explanations for why a result "should" be true will supersede formal proofs.
 
 - [Full PDF textbook (1000 pages)](https://venhance.github.io/napkin/Napkin.pdf)
 - [HTML version (experimental)](https://venhance.github.io/napkin/html/)
-- [Generated files, including per-chapter PDF](https://venhance.github.io/napkin/)
+- [Generated files, including per-part PDF](https://venhance.github.io/napkin/files.html)
 - [Listing on evanchen.cc](https://web.evanchen.cc/napkin.html)
 
 ## License and contributing

@@ -82,6 +82,15 @@ DIGITS = [
 ]
 
 
+ATTRIBUTE = re.compile(r"""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+TAG = re.compile(
+    r"""<([a-zA-Z]\w*)((?:\s+[\w:-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(/?)>"""
+)
+UNSUPPORTED = re.compile(
+    r"<mstyle mathvariant=|<mfenced|<mo[^>]*fence[^>]*>&#x003[CE];"
+)
+
+
 def styled(char: str, font: str) -> str:
     if not char.isascii() or not char.isalnum():
         return char
@@ -101,14 +110,28 @@ def styled(char: str, font: str) -> str:
     return char
 
 
+def normalize_tag(match: re.Match) -> str:
+    """Sort and double-quote attributes, since TeX4ht versions differ on both."""
+    name, raw, slash = match.groups()
+    attrs = sorted(
+        (key, single or double) for key, double, single in ATTRIBUTE.findall(raw)
+    )
+    text = "".join(
+        ' {}="{}"'.format(key, value.replace('"', "&quot;"))
+        for key, value in attrs
+        if not (name == "math" and key == "xmlns")
+    )
+    return f"<{name}{text}{' /' if slash else ''}>"
+
+
 def restyle(match: re.Match) -> str:
     """Browsers ignore mathvariant, so spell the font out in Unicode."""
     font, body = match.groups()
-    body = re.sub(r"</mi>\s*<mi\s*>", "", body)
+    body = re.sub(r"</mi>\s*<mi>", "", body)
     if font == "normal":
-        return re.sub(r"<mi\s*>", '<mi mathvariant="normal">', body)
+        return re.sub(r"<mi>", '<mi mathvariant="normal">', body)
     return re.sub(
-        r"(<m[in]\s*>)([^<]*)",
+        r"(<m[in]>)([^<]*)",
         lambda m: m[1] + "".join(styled(c, font) for c in m[2]),
         body,
     )
@@ -117,7 +140,7 @@ def restyle(match: re.Match) -> str:
 def fix_math(match: re.Match) -> str:
     math = match[0]
     math = re.sub(
-        r'<mstyle\s+mathvariant="([\w-]+)"\s*>(.*?)</mstyle>',
+        r'<mstyle mathvariant="([\w-]+)">(.*?)</mstyle>',
         restyle,
         math,
         flags=re.DOTALL,
@@ -125,21 +148,42 @@ def fix_math(match: re.Match) -> str:
     math = re.sub(r"(<mo\b[^>]*>)\s+", r"\1", math)
     math = re.sub(r'(<mo fence="true"[^>]*>)&#x003C;', r"\1⟨", math)
     math = re.sub(r'(<mo fence="true"[^>]*>)&#x003E;', r"\1⟩", math)
-    math = re.sub(r"<mi\s*>\s*([≅∧⊔⟹∪⊕∐∑∏⋃⋂∮])\s*</mi>", r"<mo>\1</mo>", math)
+    math = re.sub(r"<mi>\s*([≅∧⊔⟹∪⊕∐∑∏⋃⋂∮])\s*</mi>", r"<mo>\1</mo>", math)
     math = re.sub(
-        r'<mfenced\b[^>]*open="([^"]*)"\s+close="([^"]*)"[^>]*>(.*?)</mfenced>',
-        r"<mrow><mo>\1</mo>\3<mo>\2</mo></mrow>",
+        r'<mfenced close="([^"]*)" open="([^"]*)"[^>]*>(.*?)</mfenced>',
+        r"<mrow><mo>\2</mo>\3<mo>\1</mo></mrow>",
         math,
         flags=re.DOTALL,
     )
+    math = re.sub(r"<mi[^>]*>𝑚𝑜𝑑</mi>", "<mo>mod</mo>", math)
     math = re.sub(
         r'<div class="multirow">(.*?)</div>', r"<mrow>\1</mrow>", math, flags=re.DOTALL
     )
     return re.sub(
-        r'(<math[^>]*>\s*|class="MathClass-(?:open|punct|rel)"[^>]*>[^<]*</mo>\s*)<mo(\s+class="MathClass-bin")',
-        r'\1<mo form="prefix"\2',
+        r'(<math[^>]*>\s*|class="MathClass-(?:open|punct|rel)"[^>]*>[^<]*</mo>\s*)<mo class="MathClass-bin"',
+        r'\1<mo class="MathClass-bin" form="prefix"',
         math,
     )
+
+
+def fix_links(pages: dict[Path, str]) -> None:
+    """TeX4ht sends some links, such as image citations, to the wrong page."""
+    ids = {
+        page.name: set(re.findall(r' id="([^"]*)"', html))
+        for page, html in pages.items()
+    }
+    homes = {anchor: name for name, anchors in ids.items() for anchor in anchors}
+
+    def fix(match: re.Match) -> str:
+        name, anchor = match.groups()
+        if anchor in ids.get(name, {anchor}):
+            return match[0]
+        return (
+            f'href="{homes[anchor]}#{anchor}"' if anchor in homes else f'href="{name}"'
+        )
+
+    for page, html in pages.items():
+        page.write_text(re.sub(r'href="(Napkin\w*\.html)#([^"]*)"', fix, html))
 
 
 def main() -> None:
@@ -168,11 +212,18 @@ def main() -> None:
             return match[0]
         return f'{match[1]} style="width:{width_pt(svg) / BODY_FONT_PT:.2f}em"'
 
+    pages = {}
     for page in Path(".").glob("Napkin*.html"):
-        html = page.read_text()
-        html = re.sub(r'(<img\s+class="diagram"\s+src="([^"]+)")', add_width, html)
+        html = TAG.sub(normalize_tag, page.read_text())
+        html = html.replace("thm-keythms_orig_", "thm-")
+        html = re.sub(
+            r'(<img alt="diagram" class="diagram" src="([^"]+)")', add_width, html
+        )
         html = re.sub(r"<math\b.*?</math>", fix_math, html, flags=re.DOTALL)
-        page.write_text(html)
+        if leftover := UNSUPPORTED.search(html):
+            sys.exit(f"{page}: browsers cannot render {leftover[0]}")
+        pages[page] = html
+    fix_links(pages)
     if missing:
         sys.exit("Missing figures: " + ", ".join(sorted(missing)))
 

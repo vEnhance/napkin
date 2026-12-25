@@ -24,7 +24,8 @@ jobs:
       - name: Install TeX Live
         run: |
           sudo apt update
-          sudo apt install -y biber texlive-base texlive-latex-recommended texlive-latex-extra texlive-science
+          sudo apt install -y biber texlive-base texlive-latex-recommended texlive-latex-extra texlive-science \
+            tex4ht texlive-extra-utils texlive-plain-generic poppler-utils
       - name: Set up Python
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
         with:
@@ -34,7 +35,6 @@ jobs:
         with:
           packages: |
             latexmk asymptote ghostscript qpdf
-            poppler-utils tex4ht texlive-extra-utils texlive-plain-generic
 
       - name: Restore cache
         uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5
@@ -110,13 +110,14 @@ jobs:
           cp asy/*.pdf dist/figures/
           cp cover-art.png dist/
           cp cover-art.jpg dist/
+          cp site/* dist/
 
           mv flowchart.png dist/
           mv toc.txt dist/
           mv part-*.pdf dist/Parts
 
           cd dist
-          tree -H '/napkin/' -I "index.html|asy|diagrams|media|3dfigures|Napkin[aclp]*.html|Napkin.css" -D --charset utf-8 --filesfirst -T "An Infinitely Large Napkin: All Generated Files" >index.html
+          tree -H '' -I "index.html|files.html|landing.css|asy|diagrams|media|3dfigures|Napkin[aclp]*.html|Napkin.css" -D --charset utf-8 --filesfirst -T "An Infinitely Large Napkin: All Generated Files" -o files.html
       - name: Setup Pages
         uses: actions/configure-pages@b8130d9ab958b325bbde9786d62f2c97a9885a0e # v3
       - name: Upload PDF artifact

@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #171021);
+  --ink: light-dark(#1d1328, #f1ebf7);
+  --muted: light-dark(#5d5069, #b9abc8);
+  --link: light-dark(#6a2f9c, #cfa3f5);
+  --teal: #00705f;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    1.125rem/1.55 "Iowan Old Style",
+    Palatino,
+    "Palatino Linotype",
+    Georgia,
+    serif;
+}
+.cover {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+}
+main {
+  align-self: center;
+  max-width: 38rem;
+  padding: 2rem clamp(1.25rem, 5vw, 4.5rem);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.author {
+  margin: 0.5rem 0 1.5rem;
+  color: var(--muted);
+  font-style: italic;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.75rem 0 1rem;
+}
+.button {
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--teal);
+  border-radius: 0.4rem;
+  background: var(--teal);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+.button:hover {
+  filter: brightness(1.15);
+}
+.secondary {
+  background: none;
+  color: var(--ink);
+}
+.note {
+  color: var(--muted);
+  font-size: 1rem;
+}
+ul {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  padding: 0.6rem 0;
+  border-top: 1px solid light-dark(#e2d9ea, #3b2d4b);
+}
+li a {
+  color: var(--link);
+}
+@media (max-width: 700px) {
+  body {
+    display: block;
+  }
+  .cover {
+    position: static;
+    height: 55vw;
+    object-position: 50% 45%;
+  }
+}
