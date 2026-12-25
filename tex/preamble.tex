@@ -147,24 +147,10 @@
 % END patch tcolorbox for continuation of paragraph
 
 
-\usepackage{thmtools}
-
-\theoremstyle{definition}
-\declaretheoremstyle[
-	headfont=\sffamily\bfseries\color{MidnightBlue},
-	headpunct={\\[3pt]},
-	postheadspace={0pt},
-]{thmtheorem}
-
-
-\declaretheoremstyle[
-	headfont=\bfseries\color{RawSienna},
-	headpunct={\\[3pt]},
-	postheadspace={0pt},
-]{thmexample}
+\usepackage{keytheorems}
 
 \tcbset{
-	theorem box/.style={
+	bluebox/.style={
 		enhanced,
 		arc=9pt,
 		outer arc=10pt,
@@ -176,7 +162,7 @@
 		left=10pt,
 		right=10pt
 	},
-	remark box/.style={
+	greenbox/.style={
 		boxrule=0pt,
 		frame hidden,
 		sharp corners,
@@ -189,7 +175,7 @@
 		left=10pt,
 		right=10pt
 	},
-	example box/.style={
+	redbox/.style={
 		enhanced,
 		sharp corners,
 		arc=9pt,
@@ -206,7 +192,7 @@
 		left=10pt,
 		right=10pt
 	},
-	ques box/.style={
+	blackbox/.style={
 		boxrule=0pt,
 		frame hidden,
 		enhanced,
@@ -221,56 +207,73 @@
 	}
 }
 
-\declaretheorem[style=thmtheorem,name=Theorem,numberwithin=section]{theorem}
-\tcolorboxenvironment{theorem}{theorem box}
-\declaretheorem[style=thmtheorem,name=Lemma,sibling=theorem]{lemma}
-\tcolorboxenvironment{lemma}{theorem box}
-\declaretheorem[style=thmtheorem,name=Proposition,sibling=theorem]{proposition}
-\tcolorboxenvironment{proposition}{theorem box}
-\declaretheorem[style=thmtheorem,name=Corollary,sibling=theorem]{corollary}
-\tcolorboxenvironment{corollary}{theorem box}
-\declaretheorem[style=thmexample,name=Example,sibling=theorem]{example}
-\tcolorboxenvironment{example}{example box}
-
-\declaretheoremstyle[
+\declarekeytheoremstyle{thmbluebox}{
+	headfont=\sffamily\bfseries\color{MidnightBlue},
+	bodyfont=\normalfont,
+	headpunct={\\[3pt]},
+	postheadspace={0pt},
+	tcolorbox-no-titlebar={bluebox},
+}
+\declarekeytheoremstyle{thmredbox}{
+	headfont=\bfseries\color{RawSienna},
+	bodyfont=\normalfont,
+	headpunct={\\[3pt]},
+	postheadspace={0pt},
+	tcolorbox-no-titlebar={redbox},
+}
+\declarekeytheoremstyle{thmgreenbox}{
 	headfont=\bfseries\sffamily\color{ForestGreen!70!black},
 	bodyfont=\normalfont,
-	headpunct={ --- },
-]{thmremark}
-\declaretheoremstyle[
+	headpunct={ ---},
+	tcolorbox-no-titlebar={greenbox},
+}
+\declarekeytheoremstyle{thmgreenbox*}{
 	headfont=\bfseries\sffamily\color{ForestGreen!70!black},
 	bodyfont=\normalfont,
 	headpunct={},
-]{thmremark*}
-
-\declaretheoremstyle[
+	tcolorbox-no-titlebar={greenbox},
+}
+\declarekeytheoremstyle{thmblackbox}{
 	headfont=\bfseries,
-	bodyfont=\normalfont\small
-]{thmques}
+	bodyfont=\normalfont\small,
+	tcolorbox-no-titlebar={blackbox},
+}
 
-\declaretheorem[name=Question,sibling=theorem,style=thmques]{ques}
-\tcolorboxenvironment{ques}{ques box}
-\declaretheorem[name=Exercise,sibling=theorem,style=thmques]{exercise}
-\tcolorboxenvironment{exercise}{ques box}
-\declaretheorem[name=Remark,sibling=theorem,style=thmremark]{remark}
-\tcolorboxenvironment{remark}{remark box}
-\declaretheorem[name=Remark,sibling=theorem,style=thmremark*]{remark*}
-\tcolorboxenvironment{remark*}{remark box}
-\declaretheorem[name=Step,style=thmremark]{step} % only used in Lebesgue int
-\tcolorboxenvironment{step}{remark box}
+\newkeytheorem{theorem}[style=thmbluebox,name=Theorem,numberwithin=section]
+\newkeytheorem{lemma}[style=thmbluebox,name=Lemma,sibling=theorem]
+\newkeytheorem{proposition}[style=thmbluebox,name=Proposition,sibling=theorem]
+\newkeytheorem{corollary}[style=thmbluebox,name=Corollary,sibling=theorem]
+\newkeytheorem{example}[style=thmredbox,name=Example,sibling=theorem]
+\newkeytheorem{ques}[style=thmblackbox,name=Question,sibling=theorem]
+\newkeytheorem{exercise}[style=thmblackbox,name=Exercise,sibling=theorem]
+\newkeytheorem{remark}[style=thmgreenbox,name=Remark,sibling=theorem]
+\newkeytheorem{remark*}[style=thmgreenbox*,name=Remark,sibling=theorem]
+\newkeytheorem{step}[style=thmgreenbox,name=Step] % only used in Lebesgue int
 
-\theoremstyle{definition}
-\newtheorem{claim}[theorem]{Claim}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{fact}[theorem]{Fact}
-\newtheorem{abuse}[theorem]{Abuse of Notation}
+\newkeytheorem{claim}[style=definition,name=Claim,sibling=theorem]
+\newkeytheorem{definition}[style=definition,name=Definition,sibling=theorem]
+\newkeytheorem{fact}[style=definition,name=Fact,sibling=theorem]
+\newkeytheorem{abuse}[style=definition,name=Abuse of Notation,sibling=theorem]
 
-\newtheorem{problem}{Problem}[chapter]
+\newkeytheorem{problem}[style=definition,name=Problem,numberwithin=chapter]
 \renewcommand{\theproblem}{\thechapter\Alph{problem}}
-\newtheorem{sproblem}[problem]{Problem}
-\newtheorem{dproblem}[problem]{Problem}
+\newkeytheorem{sproblem}[style=definition,name=Problem,sibling=problem]
+\newkeytheorem{dproblem}[style=definition,name=Problem,sibling=problem]
 \renewcommand{\thesproblem}{\theproblem$^{\star}$}
 \renewcommand{\thedproblem}{\theproblem$^{\dagger}$}
+
+% cleveref has no built-in names for these
+\Crefname{abuse}{Abuse of Notation}{Abuses of Notation}
+\Crefname{claim}{Claim}{Claims}
+\Crefname{dproblem}{Problem}{Problems}
+\Crefname{exercise}{Exercise}{Exercises}
+\Crefname{fact}{Fact}{Facts}
+\Crefname{problem}{Problem}{Problems}
+\Crefname{ques}{Question}{Questions}
+\Crefname{remark*}{Remark}{Remarks}
+\Crefname{sproblem}{Problem}{Problems}
+\Crefname{step}{Step}{Steps}
+
 \newcommand{\listhack}{$\empty$\vspace{-2em}}
 
 %%fakesection Answers
