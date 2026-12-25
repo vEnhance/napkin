@@ -22,6 +22,5 @@ make4ht -c napkin.cfg -f html5-common_domfilters Napkin.tex
 cat napkin.css >>Napkin.css
 python3 postprocess.py
 
-cp --parents Napkin*.html Napkin.css cover-art.jpg flowchart-only.svg \
+cp --parents ./*.html Napkin.css cover-art.jpg flowchart-only.svg \
   asy/*.svg diagrams/*.svg media/* 3dfigures/pdf/*.svg "$out"
-cp Napkin.html "$out/index.html"

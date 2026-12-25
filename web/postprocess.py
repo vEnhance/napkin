@@ -6,6 +6,7 @@ import subprocess
 import sys
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
+from html import unescape
 from pathlib import Path
 
 BODY_FONT_PT = 10.95
@@ -166,7 +167,7 @@ def fix_math(match: re.Match) -> str:
     )
 
 
-def fix_links(pages: dict[Path, str]) -> None:
+def fix_links(pages: dict[Path, str]) -> dict[Path, str]:
     """TeX4ht sends some links, such as image citations, to the wrong page."""
     ids = {
         page.name: set(re.findall(r' id="([^"]*)"', html))
@@ -182,8 +183,37 @@ def fix_links(pages: dict[Path, str]) -> None:
             f'href="{homes[anchor]}#{anchor}"' if anchor in homes else f'href="{name}"'
         )
 
-    for page, html in pages.items():
-        page.write_text(re.sub(r'href="(Napkin\w*\.html)#([^"]*)"', fix, html))
+    return {
+        page: re.sub(r'href="(Napkin\w*\.html)#([^"]*)"', fix, html)
+        for page, html in pages.items()
+    }
+
+
+def slugify(html: str) -> str:
+    title = re.search(r"<title>(.*?)</title>", html, re.DOTALL)[1]
+    number = re.search(r'<span class="titlemark">(?:Part\s+)?(\w+)', unescape(html))
+    if number:
+        title = title.removeprefix(number[1] + " ")
+    title = re.sub(r"\(.*?\)|['’]", "", unescape(title)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", title).strip("-")
+
+
+def semantic_names(pages: dict[Path, str]) -> dict[str, str]:
+    names = {"Napkin.html": "index.html"}
+    by_number = sorted(pages, key=lambda page: (len(page.name), page.name))
+    for page in by_number:
+        if page.name in names:
+            continue
+        slug = slugify(pages[page])
+        if page.name.startswith("Napkinpa"):
+            slug = f"part-{slug}"
+        if f"{slug}.html" in names.values():
+            part = re.search(r'href="(Napkinpa\d+\.html)[^"]*">Up<', pages[page])[1]
+            slug = f"{slug}-{slugify(pages[Path(part)])}"
+        if f"{slug}.html" in names.values():
+            sys.exit(f"{page}: duplicate filename {slug}.html")
+        names[page.name] = f"{slug}.html"
+    return names
 
 
 def main() -> None:
@@ -223,7 +253,14 @@ def main() -> None:
         if leftover := UNSUPPORTED.search(html):
             sys.exit(f"{page}: browsers cannot render {leftover[0]}")
         pages[page] = html
-    fix_links(pages)
+    pages = fix_links(pages)
+    names = semantic_names(pages)
+    for page, html in pages.items():
+        html = re.sub(
+            r'href="(Napkin\w*\.html)', lambda m: f'href="{names[m[1]]}', html
+        )
+        Path(names[page.name]).write_text(html)
+        page.unlink()
     if missing:
         sys.exit("Missing figures: " + ", ".join(sorted(missing)))
 
