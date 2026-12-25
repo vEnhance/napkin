@@ -163,6 +163,11 @@ dl.enumerate {
   margin: 1.2em 0;
 }
 
+.fbox {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+}
 .sidebar {
   display: none;
 }
