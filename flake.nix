@@ -27,6 +27,7 @@
               cleveref
               etoolbox
               hyperref
+              keytheorems
               latexmk
               mathtools
               mdframed
@@ -40,11 +41,11 @@
               scheme-medium
               stmaryrd
               tcolorbox
-              thmtools
               tikz-cd
               tikzfill
               tkz-graph
               todonotes
+              translations
               ulem
               wasysym
               wrapfig
