@@ -18,6 +18,7 @@ but explanations for why a result "should" be true will supersede formal proofs.
 ## Download links
 
 - [Full PDF textbook (1000 pages)](https://venhance.github.io/napkin/Napkin.pdf)
+- [HTML version (experimental)](https://venhance.github.io/napkin/html/)
 - [Generated files, including per-chapter PDF](https://venhance.github.io/napkin/)
 - [Listing on evanchen.cc](https://web.evanchen.cc/napkin.html)
 
@@ -32,6 +33,10 @@ The project can be compiled on a system supporting `latexmk` and `asymptote`,
 with a sufficiently recent version of TeX Live.
 Simply run `latexmk`.
 On a system with nix, just run `nix build`.
+
+After building the PDF and running `./export-flowchart.sh`,
+the HTML version can be built with `./web/build.sh`,
+which needs `make4ht`, `pdfcrop`, and `pdftocairo`.
 
 ## Community solutions
 
