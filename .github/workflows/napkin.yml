@@ -117,7 +117,7 @@ jobs:
           mv part-*.pdf dist/Parts
 
           cd dist
-          tree -H '' -I "index.html|files.html|landing.css|asy|diagrams|media|3dfigures|Napkin[aclp]*.html|Napkin.css" -D --charset utf-8 --filesfirst -T "An Infinitely Large Napkin: All Generated Files" -o files.html
+          tree -H '' -I "index.html|files.html|asy|diagrams|media|3dfigures|Napkin[aclp]*.html|Napkin.css" -D --charset utf-8 --filesfirst -T "An Infinitely Large Napkin: All Generated Files" -o files.html
       - name: Setup Pages
         uses: actions/configure-pages@b8130d9ab958b325bbde9786d62f2c97a9885a0e # v3
       - name: Upload PDF artifact
