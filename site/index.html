@@ -21,6 +21,18 @@
         border: 1px solid;
         text-decoration: none;
       }
+      nav a.primary {
+        border-color: #0b5ed7;
+        background: #0b5ed7;
+        color: #fff;
+      }
+      nav a.primary:hover {
+        border-color: #0a4fb5;
+        background: #0a4fb5;
+      }
+      nav a.secondary {
+        color: #565e64;
+      }
       img {
         max-width: 100%;
         height: auto;
@@ -40,14 +52,19 @@
       >.
     </p>
     <nav>
-      <a href="Napkin.pdf">PDF</a>
-      <a href="html/">HTML</a>
-      <a href="https://github.com/vEnhance/napkin">GitHub</a>
-      <a href="files.html">All Files</a>
+      <div>
+        <a href="Napkin.pdf" class="primary">PDF (recommended)</a>
+      </div>
+      <div>
+        <a href="html/" class="secondary">HTML</a>
+        <a href="https://github.com/vEnhance/napkin" class="secondary"
+          >GitHub</a
+        >
+        <a href="files.html" class="secondary">All Files</a>
+      </div>
     </nav>
     <p>
-      The HTML version is made via htlatex and still experimental.
-      <br />
+      HTML version made via htlatex; still experimental.
       <a href="https://github.com/vEnhance/napkin/issues"
         >Report issues on GitHub.</a
       >
