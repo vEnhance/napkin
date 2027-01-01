@@ -345,17 +345,17 @@ At long last, we can compute the homology groups of the spheres.
 			label("$d$", dir(0), dir(0));
 		\end{asy}
 	\end{center}
-	Then $a-b$ is a cycle which represents a generator of $H_0(U \cap V)$.
+	Then $b-a$ is a cycle which represents a generator of $\wt H_0(U \cap V)$.
 	We can find the pre-image of $\partial$ as follows:
-	letting $c$ and $d$ be the chains joining $a$ and $b$, with $c$ contained
+	letting $c$ and $d$ be the chains from $a$ to $b$, with $c$ contained
 	in $U$, and $d$ contained in $V$, the diagram completes as
 	\begin{center}
 	\begin{tikzcd}
-		& (c,d) \ar[r, mapsto]  \ar[d, mapsto] & c-d \\
-		a-b \ar[r, mapsto] & (a-b, a-b)
+		& (c,-d) \ar[r, mapsto]  \ar[d, mapsto] & c-d \\
+		b-a \ar[r, mapsto] & (b-a, -(b-a))
 	\end{tikzcd}
 	\end{center}
-	In other words $\partial(c-d) = a-b$, so $c-d$ is a generator for $\wt H_1(S^1)$.
+	In other words $\partial(c-d) = b-a$, so $c-d$ is a generator for $\wt H_1(S^1)$.
 
 	Thus we wish to show that $c-d$ is (in $H_1(S^1)$) equivalent to the loop $\gamma$
 	wrapping around $S^1$ once, counterclockwise.
@@ -726,9 +726,13 @@ we were done.
 		& 0 & 0 & 0 &
 	\end{tikzcd}
 	\end{center}
-	and assume that all rows are exact,
-	and two of the columns are exact.
-	Show that the third column is exact as well.
+	and assume that all rows are exact.
+	\begin{enumerate}[(a)]
+		\ii Show that if the first two columns are exact, so is the last one.
+		\ii Show that if the bottom two columns are exact, so is the first one.
+		\ii Show that if the top and bottom row are exact, and $B_1 \to B_3$ is zero,
+		the middle row is exact.
+	\end{enumerate}
 	\begin{hint}
 		$0 \to A_\bullet \to B_\bullet \to C_\bullet \to 0$
 		is a short exact sequence of chain complexes.

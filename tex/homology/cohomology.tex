@@ -6,20 +6,25 @@ Here's one way to motivate this chapter. It turns out that:
 	\ii $H_n(\CP^3) \cong H_n(S^2 \times S^4)$ for every $n$.
 \end{itemize}
 This is unfortunate, because if possible we would like
-to be able to tell these spaces apart (as they are
-in fact not homotopy equivalent), but the homology groups
-cannot tell the difference between them.
+to be able to tell these spaces apart
+(as they are in fact not homotopy equivalent),
+but the homology groups cannot tell the difference between them.
 
-In this chapter, we'll define a \emph{cohomology group} $H^n(X)$ and $H^n(Y)$.
+In this chapter, we'll define the \emph{cohomology group} $H^n(X)$.
 In fact, the $H^n$'s are completely determined by the $H_n$'s
 by the so-called \emph{universal coefficient theorem}.
 However, it turns out that one can take all the cohomology groups and put
-them together to form a \emph{cohomology ring} $H^\bullet$.%
-\footnote{\cite{ref:hatcher} has an explanation why is it that cohomology has more structures than
-homology --- roughly speaking, the natural maps $X \times X \to X$ must be a projection which is not
-very interesting, but there is a more interesting natural map $X \to X \times X$ given by $p \mapsto
-(p, p)$.}
-We will then see that $H^\bullet(X) \not\cong H^\bullet(Y)$ as rings.
+them together to form a \emph{cohomology ring} $H^\bullet$.\footnote{\cite{ref:hatcher}
+	has an explanation why is it that cohomology has more structures than homology
+	--- roughly speaking, the natural maps $X \times X \to X$
+	must be a projection which is not very interesting,
+	but there is a more interesting natural map $X \to X \times X$
+	given by $p \mapsto (p, p)$.}
+We will then see that
+$H^\bullet(\CP^2) \not\cong H^\bullet(S^2 \vee S^4)$ and
+$H^\bullet(\CP^3) \not\cong H^\bullet(S^2 \times S^4)$.
+So even though each individual cohomology group is isomorphic,
+the \emph{rings} are still non-isomorphic and we can thus tell the spaces apart.
 
 \section{Cochain complexes}
 \begin{definition}
@@ -224,7 +229,7 @@ This is achieved by the \emph{universal coefficient theorem}.
 		\taking{h} \Hom(H_n(A_\bullet), G) \to 0. \]
 	In addition, this exact sequence is \emph{split}
 	so in particular
-	\[ H^n(C_\bullet; G) \cong \Ext(H_{n-1}(A_\bullet), G)
+	\[ H^n(A_\bullet; G) \cong \Ext(H_{n-1}(A_\bullet), G)
 		\oplus \Hom(H_n(A_\bullet), G). \]
 \end{theorem}
 Fortunately, in our case of interest, $A_\bullet$ is $C_\bullet(X)$
